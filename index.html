@@ -129,17 +129,17 @@
 
 <footer>
   <p><b>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
-  <p>영상 속 인물 '온유'와 장면은 AI로 만든 가상 콘텐츠입니다. 쇼룸 배치는 영상과 같은 도면(C안)을 따릅니다. 가격은 영상 제작 시점의 예상가이며 실제 판매가는 쿠팡에서 확인하세요.</p>
+  <p>영상 속 인물 '온유'와 장면은 AI로 만든 가상 콘텐츠입니다. 쇼룸 배치는 영상과 같은 도면(C안)을 따릅니다. 가격은 2026년 12월 16일 쿠팡에서 확인한 값이며 쿠폰·행사로 바뀔 수 있습니다. 영상과 1:1로 맞는 상품을 아직 못 찾은 물건은 가격 없이 '비슷한 상품 찾는 중'으로 표시합니다.</p>
 </footer>
 
 <script>
 /* 상품 링크(url)는 쿠팡에서 실물을 1:1 확인한 상품만 채운다. 비어 있으면 버튼이 회색으로 막힌다. */
 const ITEMS = [
-  {n:0,name:"셀프 점착식 광폭 벽지",color:"웜 크림 화이트 (무광)",size:"폭 60cm × 길이 5m",price:"11,900원",tip:"천장 모서리부터 수직으로 붙이고 헤라로 안→밖 공기 빼기",x:12,y:150,url:""},
-  {n:1,name:"아이보리 차르르 쉬폰 커튼",color:"웜 아이보리",size:"가로 240 × 세로 230cm",price:"18,900원",tip:"창틀 바로 위 슬림 화이트 봉에 걸기",x:120,y:0,url:""},
-  {n:2,name:"베이지 호텔 침구 세트",color:"웜 베이지 60수 코튼",size:"110×200cm (슈퍼싱글)",price:"39,900원",tip:"헤드보드 없는 저상형 매트리스에 맞춤",x:56,y:120,url:""},
-  {n:3,name:"40cm 내추럴 원목 협탁",color:"라이트 오크 원목",size:"40×35×45cm",price:"24,500원",tip:"침대 오른쪽 50cm 틈에 딱 맞음",x:140,y:30,url:""},
-  {n:4,name:"플리츠 단스탠드 무드등",color:"웜 베이지 주름 갓 + 원목 바디",size:"높이 28cm · 2700K · 코드 중간 스위치",price:"17,900원",tip:"코드 중간 흰 스위치로 켜고 끔",x:140,y:16,z:75,url:""}
+  {n:0,name:"셀프 점착식 광폭 벽지",color:"웜 크림 화이트 (무광)",size:"폭 60cm × 길이 5m",price:"9,900원",ok:1,tip:"천장 모서리부터 수직으로 붙이고 헤라로 안→밖 공기 빼기",x:12,y:150,url:""},
+  {n:1,name:"아이보리 차르르 쉬폰 커튼",color:"웜 아이보리",size:"가로 240 × 세로 230cm",price:"61,260원 (2장)",ok:1,tip:"창틀 바로 위 슬림 화이트 봉에 걸기",x:120,y:0,url:""},
+  {n:2,name:"베이지 호텔 침구 세트",color:"웜 베이지 60수 코튼",size:"110×200cm (슈퍼싱글)",price:"73,000원 (이불+베개커버)",ok:1,tip:"헤드보드 없는 저상형 매트리스에 맞춤",x:56,y:120,url:""},
+  {n:3,name:"40cm 내추럴 원목 협탁",color:"라이트 오크 원목",size:"40×35×45cm",price:"비슷한 상품 찾는 중",tip:"침대 오른쪽 50cm 틈에 딱 맞음",x:140,y:30,url:""},
+  {n:4,name:"플리츠 단스탠드 무드등",color:"웜 베이지 주름 갓 + 원목 바디",size:"높이 28cm · 2700K · 코드 중간 스위치",price:"비슷한 상품 찾는 중",tip:"코드 중간 흰 스위치로 켜고 끔",x:140,y:16,z:75,url:""}
 ];
 const stage=document.getElementById('stage'), scene=document.getElementById('scene'), pins=document.getElementById('pins');
 const list=document.getElementById('list'), detail=document.getElementById('detail');
@@ -151,7 +151,7 @@ ITEMS.forEach((it,i)=>{
 function pick(i){
   cur=i; const it=ITEMS[i];
   ITEMS.forEach((o,k)=>{o.el.classList.toggle('on',k===i);o.row.classList.toggle('on',k===i)});
-  detail.innerHTML=`<b>${it.name}</b><br>${it.color}<br>${it.size}<div class="price">${it.price} <span class="est">예상가</span></div><small>${it.tip}</small><br>`+
+  detail.innerHTML=`<b>${it.name}</b><br>${it.color}<br>${it.size}<div class="price">${it.price} <span class="est">${it.ok?"12/16 쿠팡 확인가 · 바뀔 수 있음":""}</span></div><small>${it.tip}</small><br>`+
     (it.url?`<a class="cp ready" href="${it.url}" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a>`:`<span class="cp">쿠팡에서 보기 (상품 확인 중)</span>`);
 }
 /* 3D 장면 속 좌표(cm) → 화면 좌표: 장면과 같은 변환을 DOMMatrix 로 계산 */
