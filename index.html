@@ -74,6 +74,18 @@
   .plan{max-width:980px;margin:18px auto 0;padding:0 20px}
   .plan table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}
   .plan th,.plan td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+  .yt-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .yt-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;transition:opacity .15s}
+  .yt-btn.primary{background:#d92d20;color:#fff}
+  .yt-btn.sub{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .yt-btn:hover{opacity:.88}
+  .yt-section{max-width:980px;margin:20px auto 0;padding:0 20px}
+  .yt-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .yt-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .yt-card-head h2{margin:0;font-size:17px}
+  .yt-card-head small{color:var(--sub);font-size:12px}
+  .yt-embed{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#1a1714;border:1px solid var(--line)}
+  .yt-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   footer{max-width:980px;margin:22px auto 40px;padding:16px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
   footer b{color:var(--ink)}
 </style>
@@ -83,6 +95,11 @@
   <small>온유의 이사일기 · 시즌 1 · EP01</small>
   <h1>온유방 3D 쇼룸 — 작은방 침실 (240×320cm)</h1>
   <p>제주 37.5만 원 적벽돌 2층 구옥, 첫 번째 공간. 주황색 + 핀을 누르면 영상 속 물건의 이름·크기·가격이 나옵니다.</p>
+  <div class="yt-links">
+    <a class="yt-btn primary" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">▶ EP.01 유튜브 본편 보기</a>
+    <a class="yt-btn sub" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">온유의 이사일기 채널 (@onyu_moving_diary)</a>
+    <a class="yt-btn sub" href="https://youtube.com/shorts/MlBd7iUdKaA" target="_blank" rel="noopener">30초 쇼츠 보기</a>
+  </div>
 </header>
 
 <div class="bar">
@@ -116,6 +133,25 @@
     <div class="detail" id="detail">핀이나 목록을 눌러 보세요.</div>
   </aside>
 </div>
+
+<section class="yt-section" id="youtube-ep01">
+  <div class="yt-card">
+    <div class="yt-card-head">
+      <div>
+        <h2>EP.01 본편 영상 다시 보기</h2>
+        <small>제주살이 현실 서울 회사에서 잘려 제주도 내려와 연세내고 살아봅니다. 온유의 이사일기 EP.01</small>
+      </div>
+      <a class="yt-btn primary" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+    </div>
+    <div class="yt-embed">
+      <iframe src="https://www.youtube.com/embed/3uL7TrylcbU?rel=0" title="온유의 이사일기 EP.01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="yt-links">
+      <a class="yt-btn primary" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">▶ 유튜브 본편 바로가기 (youtu.be/3uL7TrylcbU)</a>
+      <a class="yt-btn sub" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">온유의 이사일기 채널 보러가기 ↗</a>
+    </div>
+  </div>
+</section>
 
 <div class="plan">
   <table>
