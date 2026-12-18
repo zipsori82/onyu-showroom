@@ -13,6 +13,7 @@ New-Item -ItemType Directory -Force -Path "$repo\docs", "$repo\docs\ep01", "$rep
 $coreDocs = @(
   "$root\온유_캐릭터_스토리정본.md",
   "$root\SEASON1_ROOM_MASTER_SPEC.md",
+  "$root\EP02_제주외출_하이브리드_제작공식_정본.md",
   "$root\클로드코드_온유의이사일기_전면인수인계_프롬프트.md",
   "$root\EP01_5분롱폼_상세촬영계획표.md",
   "$root\배포-목록.md"
@@ -63,7 +64,8 @@ $toolFiles = @(
   "$root\tools\check_dispatch_status.ps1",
   "$root\tools\generate_release_dashboard.py",
   "$root\tools\sync_opct_v22.py",
-  "$root\tools\audit_all_8_channels.mjs"
+  "$root\tools\audit_all_8_channels.mjs",
+  "$root\tools\build_winter_jeju_test_clip.py"
 )
 foreach ($f in $toolFiles) {
   if (Test-Path $f) { Copy-Item $f "$repo\tools\" -Force }
