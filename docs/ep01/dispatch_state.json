@@ -1,0 +1,62 @@
+{
+  "episode": "EP01",
+  "publishAtKST": "2026-12-19T18:00:00+09:00",
+  "youtubeUrl": "https://youtu.be/3uL7TrylcbU",
+  "channels": {
+    "youtube_main": {
+      "status": "scheduled",
+      "mode": "track_a_schedule",
+      "publishAt": "2026-12-19T18:00:00+09:00",
+      "url": "https://youtu.be/3uL7TrylcbU",
+      "verifiedText": "공개 상태\n예약됨"
+    },
+    "youtube_shorts": {
+      "status": "scheduled",
+      "mode": "track_a_schedule",
+      "publishAt": "2026-12-19T18:00:00+09:00",
+      "url": "https://youtube.com/shorts/MlBd7iUdKaA"
+    },
+    "tistory": {
+      "status": "scheduled",
+      "mode": "track_a_schedule",
+      "publishAt": "2026-12-19T18:00:00+09:00",
+      "verifiedUrl": "https://onyu-moving-diary.tistory.com/manage/posts/"
+    },
+    "pinterest": {
+      "status": "pending_post_youtube",
+      "mode": "track_b_auto_after_yt",
+      "reason": "개인 계정으로 예약 기능 미제공 → 18:01 자동 게시"
+    },
+    "tiktok": {
+      "status": "scheduled",
+      "mode": "track_a_schedule",
+      "publishAt": "2026-12-19T18:00:00+09:00",
+      "handle": "@onyu_moving_diary",
+      "verified": [
+        "2026년 12월 19일",
+        "18:00"
+      ]
+    },
+    "threads": {
+      "status": "pending_post_youtube",
+      "mode": "track_b_auto_after_yt"
+    },
+    "instagram_reels": {
+      "status": "pending_post_youtube",
+      "mode": "track_b_auto_after_yt"
+    },
+    "instagram_carousel": {
+      "status": "pending_post_youtube",
+      "mode": "track_b_auto_after_yt"
+    },
+    "naver_blog": {
+      "status": "scheduled",
+      "mode": "track_a_schedule",
+      "publishAt": "2026-12-19T18:00:00+09:00",
+      "account": "dongun7231",
+      "url": "https://blog.naver.com/dongun7231",
+      "urlAfter": "https://blog.naver.com/PostList.naver?blogId=dongun7231&Redirect=List&logNo=224522099295&isAfterWrite=true&isMrblogPost=false&isHappyBeanLeverage=false&contentLength=52850",
+      "imagesCount": 9
+    }
+  }
+}

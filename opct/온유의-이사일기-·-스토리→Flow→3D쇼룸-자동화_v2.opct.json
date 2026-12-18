@@ -1,0 +1,333 @@
+{
+  "format": "opct-workflow-v1",
+  "exportedAt": "2026-12-17T15:45:06.000Z",
+  "name": "온유의 이사일기 · 스토리→Flow→3D쇼룸 자동화 v2.2 (회장님 개입 5단계)",
+  "desc": "제주 16평 2층 구옥 온유의 이사일기 완전 자동·협업 파이프라인(16노드 · 회장님 직접 개입 5단계 H1~H5 포함: H1 대본/소품 → H2 무음 영상 오류검수 → H3 통합 스튜디오 자막/컷편집 → H4 Artlist/Vids BGM·효과음 → H5 제목/썸네일/공개승인). | v2.2: 전 채널 2트랙 자동 배포(유튜브·쇼츠·티스토리 토요일 18:00 사전 예약 + 인스타·스레드·핀터레스트·틱톡 18:01 유튜브 공개 직후 자동 업로드) + ELDO connect-ai-writer SEO/GEO·본문 중간 사진 교차 배치 규칙 통합 + 네이버 블로그(dongun7231) 티스토리 차별화 SEO/GEO 예약 발행",
+  "mode": "relay",
+  "prompt": "[온유의 이사일기 전사 절대 규칙 v2.0 — 2026-12-18 EP01 v13 전수 학습 반영]\n1) 유료 Google API 키(geminiKey/GEMINI_API_KEY) 사용 절대 금지 — 모든 이미지·영상은 ELDO 온유(--profile acct-c7907c) Google Flow 웹 크레딧만 사용.\n2) 시즌 1 공간 영구 고정: 제주 16평 적벽돌 2층 구옥 투룸(연세 450만 원, 관리비 0). 뒷벽 수평 2짝 미닫이 창문 1개(좌/우 벽 창문 금지), C안 도면(침대 머리=창문 쪽 좌측, 오른쪽 50cm 틈에 40cm 원목 협탁+플리츠 무드등). 인테리어 전/후 누적 상태(STAGE_0~STAGE_3N) 100% 동기화.\n3) EP02+ 필수 선행 규칙: 촬영 전 쿠팡 파트너스 실물 상품 3~4종 확정 → 실제 상품 사진·치수(cm)를 Flow 라이브러리에 업로드 후 생성(영상=3D 쇼룸=쿠팡 링크 100% 일치).\n4) 1.0배속 정속 원칙 + 시작 멈춤 제거(앞 0.45s/뒤 0.15s 트림) + 4프레임(12%/40%/70%/92%) 3인 검사관 90점+ 통과 필수.\n5) 사운드·자막 정본(v13): Flow 원본 48kHz 실사 ASMR(UI 효과음 킷 금지) + Artlist Pro 무보컬 챕터 BGM(오토 덕킹, -15.5 LUFS) + 연한 반투명 검정 자막(&H9A000000, Malgun Gothic 62px, 무자막 원본에서 새로 입힘).\n6) 유튜브 정식 채널 영구 고정: 온유의 이사일기(@onyu_moving_diary · UCXroXI4S_jzjSK4z0RCZWaw)만 사용(안다 채널 절대 금지). AI 콘텐츠 표시='예' 필수, 반드시 비공개(Private) 저장 후 회장님 승인(G1) 뒤에만 공개.\n\n[⑥ 유튜브·전SNS 2트랙 자동 배포 + connect-ai-writer SEO/GEO 글쓰기 정본 (2026-12-18 회장님 확정)]\n\n1. 채널 및 브라우저 영구 잠금\n- 전용 브라우저: ELDO 온유 (--profile acct-c7907c) 만 사용 (기본 Main 및 안다 채널 UC3gXVtNGs_fffyzoWqNpv-A 절대 사용 금지)\n- 정식 유튜브: 온유의 이사일기 (@onyu_moving_diary · UCXroXI4S_jzjSK4z0RCZWaw)\n- 연동 5채널: 인스타그램(@onyu_moving_diary) · 스레드(@onyu_moving_diary) · 틱톡(@onyu_moving_diary) · 티스토리(onyu-moving-diary.tistory.com · 카테고리 이사일기) · 핀터레스트(zipsori82onyu · 보드 온유의 이사일기 / 제주 구옥 꾸미기)\n- 브랜딩 고정: 배너 banner_v2_2_misty_jeju.png / 프로필 profile_v2_3_misty.png / 배포 주기 매주 토요일 오후 6시(18:00 KST)\n\n2. 썸네일 제작 및 적용 규칙\n- Google Flow 2K 원화(유료 API 키 금지) + 하단 2줄 고가독성 타이포(노랑 서브 + 초대형 흰색 메인, EP.01 B안 thumb_v3_B_2line.png 기준)\n- 신규 채널 맞춤 썸네일은 유튜브 전화번호 인증(중급 기능) 필요 → 인증 팝업 시 회장님께 핸드오프\n\n3. 블로그·SNS 글쓰기 필수 규칙 (ELDO 연동 connect-ai-writer + SEO/GEO + 사진 교차 배치)\n- 글쓰기 스킬: 반드시 node \"D:\\connect-ai-runtimes\\connect-ai-writer\\0.3.1\\bin\\cli.mjs\" humanize 실행 → 점수 0.5/1,000자 이하 통과 (AI 번역투·이모지·긴대시(—)·말투 혼용 금지)\n- 본문 중간 사진 교차 배치 필수: 영상 임베드만 넣거나 글 끝에 사진을 몰아넣지 않고, 각 H2 소제목 사이사이에 실제 장면 캡처 사진(티스토리 /manage/post/attach.json 정식 CDN 업로드 + SEO alt 속성 + figcaption)을 순서대로 교차 배치\n- SEO 필수: 핵심 키워드(제주살이 현실, 제주 2층 구옥 연세, 공간별 키워드)를 제목·도입부·H2/H3·이미지 alt·태그에 자연 배치\n- GEO 필수: 글 최상단 한눈에 보는 요약(결론 먼저) + 실측 조건 구조화 표(table) + 하단 자주 묻는 질문(FAQ 3개) + 유튜브 본편 iframe 임베드 + 3D 쇼룸(https://zipsori82.github.io/onyu-showroom/) 출처 링크 + AI 제작 투명성 표기\n\n4. 전 채널 2트랙 자동 배포 실행 규칙 (매 회차 episode_manifest.json 생성 후 실행)\n- Track A (예약 발행 지원 채널 → 유튜브 확정 즉시 매주 토요일 18:00 KST 예약 발행 완료):\n  1) 유튜브 본편 (16:9) — 설명란 템플릿 잔여물 제거 + 3D 쇼룸 링크 + AI 표시 ON + 예약 공개\n  2) 유튜브 쇼츠 (9:16 30초) — 본편 링크 포함 + 아동용 아님 + AI 표시 ON + 예약 공개\n  3) 티스토리 (이사일기) — connect-ai-writer SEO/GEO 글 + 본문 중간 사진 10장 교차 배치 + 유튜브 임베드 → 예약 발행\n- Track B (예약 발행 미지원 채널 → 유튜브 공개 확인 직후 18:01 자동 업로드):\n  대상: 인스타그램(릴스 + 캐러셀 8장) · 스레드(이미지 4장) · 핀터레스트(2:3 핀 6장, 개인 계정 예약 미지원) · 틱톡(30초 클립)\n  실행 도구(D:\\마케팅팀\\온유의이사일기\\tools\\):\n  - register_onyu_release_trigger.ps1 -ManifestPath <episode_manifest.json> → Windows 작업 스케줄러(Onyu_<EP>_PostYouTubeAutoUpload, 18:01 KST) 등록\n  - onyu_post_youtube_watcher.ps1 → 유튜브 oEmbed HTTP 200 공개 실측 확인 → ELDO 온유(acct-c7907c) 확보 → onyu_auto_upload_live.mjs 자동 실행 → 전 채널 게시 및 D:\\마케팅팀\\온유의이사일기\\배포-목록.md 기록\n\n5. 네이버 블로그(dongun7231) 필수 연계 규칙 (Track A 4번째 채널 · 2026-12-18 회장님 확정)\n- 계정: ELDO 온유 (acct-c7907c) 로그인 네이버 계정 dongun7231 (https://blog.naver.com/dongun7231/postwrite)\n- 순서: 티스토리 예약 발행 완료 직후 반드시 네이버 블로그(dongun7231)에도 작성·예약 발행(매주 토요일 18:00 KST)한다.\n- 차별화 필수(유사문서 방지): 티스토리 글과 복붙 금지! SEO/GEO 구조와 실측 수치는 유지하되 제목·소제목·문장·요약표·FAQ·캡션·태그를 다르게 리라이팅하고 connect-ai-writer humanize(0.5 이하) 통과 + 본문 중간 사진 10장 교차 배치 + 유튜브 링크 임베드 적용.\n- [온유 신체 스펙 영구 고정] 키 170cm · 몸무게 50kg (슬림하고 긴 팔·다리 장신 비율 · 모든 영상/이미지/가상피팅 일관 유지)",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "n_folder",
+        "type": "folder",
+        "label": "D:\\마케팅팀\\온유의이사일기 (마스터 규격서)",
+        "x": 80,
+        "y": 50,
+        "config": {
+          "path": "D:/마케팅팀/온유의이사일기",
+          "mode": "read_write",
+          "filenameTemplate": "EP-{{date}}.md",
+          "includeSubdirs": true,
+          "openOnFinish": false,
+          "pattern": "SEASON1_ROOM_MASTER_SPEC.md",
+          "maxFiles": 20
+        }
+      },
+      {
+        "id": "n_model",
+        "type": "model",
+        "label": "Claude Opus",
+        "x": 380,
+        "y": 50,
+        "config": {
+          "modelId": "claude",
+          "subModel": "claude-opus-5-5",
+          "effort": "high"
+        }
+      },
+      {
+        "id": "n_eldo_onyu",
+        "type": "eldo",
+        "label": "ELDO · 온유 (acct-c7907c · Flow/Artlist/Vids/YT)",
+        "x": 980,
+        "y": 50,
+        "config": {
+          "spaceMode": "shared",
+          "spaceName": "온유-Flow-확인",
+          "profile": "acct-c7907c",
+          "url": "https://flow.google.com/project/98633f9c-69f7-48b1-9f97-fc0d53856365",
+          "instructions": "반드시 ELDO 온유(--profile acct-c7907c)만 사용(0.8.8/bin/cab.mjs). 유료 API 키 호출 금지. Google Flow(2026-12-17 개편 UI)는 입력창 '/' 입력 후 반드시 '/image' 또는 '/video' 명시적 전환. 유튜브는 반드시 정식 채널 온유의 이사일기(@onyu_moving_diary · UCXroXI4S_jzjSK4z0RCZWaw)만 사용(안다 채널 절대 금지). Artlist Pro(3채널 자동 보호) 및 Google Vids(vids.new)도 이 프로필에서 실행."
+        }
+      },
+      {
+        "id": "n_trig",
+        "type": "trigger",
+        "label": "시작 (주 1회 · 에피소드 착수)",
+        "x": 80,
+        "y": 250,
+        "config": {
+          "kind": "manual",
+          "time": "09:00",
+          "minutes": 60,
+          "watchPath": ""
+        }
+      },
+      {
+        "id": "n_story",
+        "type": "agent",
+        "label": "① 쿠팡 실물 선확정 · 대본 · 샷 리스트",
+        "x": 380,
+        "y": 250,
+        "config": {
+          "agentId": "writer",
+          "prompt": "[① EP02+ 필수 선행: 쿠팡 파트너스 실물 선확정 + 스토리·샷 리스트]\n1. D:\\마케팅팀\\온유의이사일기\\SEASON1_ROOM_MASTER_SPEC.md 와 온유_캐릭터_스토리정본.md 를 먼저 읽는다.\n2. [절대 필수] 영상 생성 전, 이번 주 공간(2주 120cm 원목 책상·홈카페 / 3주 현관·거울·수납 / 4주 러그·리빙)에 들어갈 실제 쿠팡 파트너스 상품 3~4종을 먼저 선정하고 실제 상품 사진·치수(cm)·가격·링크를 확보한다.\n3. 인트로 9초(3컷×3.0초) + 1~5막(약 3분 30초~4분 15초, 1.0배속 정속, 강제 5분 슬로우모션 금지) 샷 리스트(카메라 거리·각도·움직임·조명 색온도·15~25자 호흡 자막·실사 ASMR)를 확정한다.\n4. 의상·소품(캐리어·책 FUTURE SELF 무지 뒷표지·갤럭시탭) 연속성 표와 누적 공간 상태(이전 화 완성본 유지)를 명시한다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 30,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_h1_script",
+        "type": "human",
+        "label": "H1 회장님 개입 · 대본·시세·소품 확정",
+        "x": 680,
+        "y": 250,
+        "config": {
+          "prompt": "[회장님 개입 ① — 기획·대본·실물 소품 확정]\n1. 이번 화 온유 스토리·현실 시세(제주오일장신문 기준)·인트로 3컷(9초) 구성을 확인하고 수정 지시를 반영합니다.\n2. 이번 주 공간에 들어갈 실제 쿠팡 파트너스 상품 3~4종과 개인 소품(책·태블릿 등)을 확정합니다.\n3. 확정 전에는 Flow 이미지·영상 생성으로 넘어가지 않습니다.",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_refs",
+        "type": "agent",
+        "label": "② 누적 공간 스틸 · 쿠팡 사진 · 온유 얼굴 고정",
+        "x": 980,
+        "y": 250,
+        "config": {
+          "agentId": "motion",
+          "prompt": "[② 16평 2층 구옥 누적 상태 + 쿠팡 실물 사진 + 온유 얼굴 100% 고정]\n1. ELDO 온유(--profile acct-c7907c) Google Flow 입력창에서 '/' → '/image' 로 전환(Nano Banana 3 · 16:9 · x1).\n2. REF_ONYU_CHAR.png(온유 얼굴·가디건 고정) + 이전 화 최종 누적 공간 스틸(EP01 완료: STAGE_2C_COMPLETE_DAY / STAGE_3N_NIGHT) + ①에서 확보한 쿠팡 실제 상품 사진 3~4장을 Flow 라이브러리에 업로드한다.\n3. 이번 화 단계별 Before → 시공 중 → After 기준 스틸을 먼저 이미지로 생성해 창문(뒷벽 수평 미닫이 1개)·침대(창문쪽 머리)·협탁(오른쪽 50cm 틈) 위치와 상품 외형이 100% 일치하는지 눈으로 확인한 뒤 다음 단계로 넘긴다.\n- [온유 공식 캐릭터·타이트 스판 전신 시트 영구 고정] Google Flow 공식 캐릭터 탭 '온유' + 로컬 refs 정본(REF_ONYU_SPANDEX_TURNAROUND_4VIEW.jpg · REF_ONYU_SPANDEX_ACTION_POSES_V1.jpg · REF_ONYU_CHAR.png)을 반드시 참조해 얼굴과 전신 체형 비율을 100% 고정한다.\n- [온유 신체 스펙 영구 고정] 키 170cm · 몸무게 50kg (슬림하고 긴 팔·다리 장신 비율 · 모든 영상/이미지/가상피팅 일관 유지)",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 30,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_flow",
+        "type": "agent",
+        "label": "③ Flow 실사 클립 생성 + 3인 검사관 4프레임 QA",
+        "x": 1280,
+        "y": 250,
+        "config": {
+          "agentId": "motion",
+          "prompt": "[③ ELDO 온유 Flow 실사 영상 생성 + 3인 검사관 90점+ 통과 게이트]\n1. 반드시 ELDO 온유(--profile acct-c7907c) Google Flow '/' → '/video' 로 생성(유료 Google API 키 절대 금지).\n2. 한 컷 5~8초 · 한 동작만 생성. 이전 화 가구·소품이 사라지거나 미래 가구가 미리 나오지 않게 단계별 기준 스틸을 정확히 첨부한다.\n3. [4프레임 연속 검수 필수] 모든 클립을 중간 1장이 아닌 12%/40%/70%/92% 4프레임으로 추출해 3인 검사관(① 건축·공간 연속성 / ② 온유 얼굴·관절·소품 / ③ 물리 법칙·리듬)이 90점 넘을 때까지 재생성한다.\n   - 창문 자동 개폐·안팎 여닫이, 이불 자동 접힘, 제3의 손, 스위치 오작동, 깨진 한글 글자, 의상/캐리어 크기 변화 즉시 탈락.\n4. 합격 컷은 앞 0.45초 / 뒤 0.15초 트림으로 AI 시작 멈춤(Start Freeze)을 제거하고 1.0배속 정속으로 정규화한다.\n- [온유 신체 스펙 영구 고정] 키 170cm · 몸무게 50kg (슬림하고 긴 팔·다리 장신 비율 · 모든 영상/이미지/가상피팅 일관 유지)",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 30,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_h2_video_qa",
+        "type": "human",
+        "label": "H2 회장님 개입 · 무음 영상 오류·연속성 검수",
+        "x": 1580,
+        "y": 250,
+        "config": {
+          "prompt": "[회장님 개입 ② — 무음 검수본 오류·물리·연속성 직접 검수]\n1. BGM·효과음을 뺀 무음 검수본을 회장님이 직접 재생하며 초 단위로 오류를 짚습니다.\n   - 체크 항목: 온유 얼굴/눈, 의상·캐리어·소품 연속성, 창문(수평 미닫이 고정), 침대/협탁 위치(C안), 이불/커튼 물리, 제3의 손, 스위치 방향.\n2. 지적된 컷은 즉시 Flow에서 재생성·4프레임 검수 후 재보고하며, 영상 오류 0% 확정 뒤에 다음 단계로 이동합니다.",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_bubble",
+        "type": "agent",
+        "label": "④ 3D 도면·쇼룸 + BGM 없는 실사ASMR본 조립",
+        "x": 1580,
+        "y": 530,
+        "config": {
+          "agentId": "developer",
+          "prompt": "[④ 4막 3D 생각 말풍선(C안 좌표 통일) + 3D 쇼룸 갱신 + BGM 없는 실사ASMR본 조립]\n1. 2D·3D 도면과 실사 영상 좌표를 100% 통일한 RGBA 생각 말풍선(쿠팡 실물 핀 연동)을 렌더링하고 3D 쇼룸을 업데이트한다.\n2. Flow 원본 48kHz 실사 ASMR만 입힌 'BGM 없는 실사 ASMR본'을 조립하고, 로컬 통합 스튜디오(포트 8796)와 Google Vids(vids.new)에 띄워 회장님 개입(H3·H4)을 준비한다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 30,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_h3_sub_cut",
+        "type": "human",
+        "label": "H3 회장님 개입 · 통합 스튜디오 자막·컷편집",
+        "x": 1280,
+        "y": 530,
+        "config": {
+          "prompt": "[회장님 개입 ③ — 자막 문구·스타일 & 영상 컷편집]\n1. ELDO 온유 로컬 통합 스튜디오(http://127.0.0.1:8796/)에서 씬별 영상을 재생하며 자막 문구를 회장님 어투로 직접 수정합니다.\n2. 불필요한 앞/뒤/중간 구간을 '시작/끝 자르기 · 2컷 분할 · 씬 제외'로 직접 컷편집 후 [💾 편집안 저장하기]를 누릅니다.\n3. 자막 스타일(v13 기본값: 연한 반투명 검정 &H9A000000 · Malgun Gothic 62px) 조정 여부를 확정합니다.",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_h4_bgm",
+        "type": "human",
+        "label": "H4 회장님 개입 · Artlist/Vids BGM·효과음 편집",
+        "x": 980,
+        "y": 530,
+        "config": {
+          "prompt": "[회장님 개입 ④ — 배경음악 선곡/구간 배치 & 거슬리는 효과음 제거]\n1. ELDO 온유 Artlist Pro에서 감정 구간별 무보컬 힐링 곡을 직접 고르거나 에이전트에게 추천받아 다운로드합니다.\n2. Google Vids(vids.new) 타임라인 또는 통합 스튜디오(8796 음악 원클릭 자르기)에서 곡 시작·종료 타이밍을 직접 배치합니다.\n3. 실사 ASMR 중 거슬리는 특정 초(예: 0:03, 1:52 등)의 효과음 제거를 지시하면 에이전트가 BGM 끊김 없이 정밀 뮤트합니다.",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_assemble",
+        "type": "agent",
+        "label": "⑤ v13 최종 마스터링 (연한자막·오토덕킹·쇼츠)",
+        "x": 680,
+        "y": 530,
+        "config": {
+          "agentId": "motion",
+          "prompt": "[⑤ v13 정본 사운드·자막 마스터링 + 회장님 편집 스튜디오 + 30초 쇼츠]\n1. [사운드] 외부 UI 효과음 킷(wyzowl 등) 금지! Flow 원본 48kHz 스테레오 현장 실사 ASMR만 추출·동기화하고 불필요한 컷 경계 노이즈(튐) 구간만 정밀 뮤트한다.\n2. [BGM] ELDO 온유 Artlist Pro에서 감정 챕터별 무보컬 힐링 3~4곡 선별·다운로드 → 1.6~2.4초 크로스페이드 + 실사 ASMR 오토 덕킹(sidechaincompress) + 유튜브 표준 -15.5 LUFS 마스터링.\n3. [자막 v13 정본] 반드시 무자막 원본에서 새로 입혀 이중 겹침 0% 유지. 스타일: Malgun Gothic 62px, 연한 반투명 검정 박스(&H9A000000, 60% 투명, Padding 14, MarginV 52, 180ms 페이드).\n4. [회장님 직접 다듬기 지원] 필요 시 통합 스튜디오 웹앱(studio_editor_server.py, 포트 8796: 컷편집·자막·음악 원클릭 자르기) 또는 Google Vids(vids.new)에 BGM 없는 실사 ASMR본을 올려 회장님 BGM 타이밍을 무손실 반영한다.\n5. 핵심 5~6컷으로 세로 9:16 30초 쇼츠 1편도 함께 추출한다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 30,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_gate",
+        "type": "human",
+        "label": "H5 회장님 개입 · 제목·설명·썸네일 확정 & 공개 승인",
+        "x": 380,
+        "y": 530,
+        "config": {
+          "prompt": "[회장님 개입 ⑤ — 유튜브 제목·설명·썸네일 확정 및 최종 공개 승인]\n1. 에이전트가 제안한 썸네일 시안(글자 최소화 · 이미지 중심 · 신규 2K 시네마틱 원화) 중 최종안을 고르거나 수정 지시합니다.\n2. 유튜브 제목·설명 문구를 회장님이 직접 확정합니다.\n3. 1차로는 반드시 '🔒 비공개(Private) 저장'만 실행하며, 회장님이 스튜디오에서 최종 확인 후 공개 승인을 주셔야만 발행합니다.",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_pub",
+        "type": "agent",
+        "label": "⑥ 유튜브·전SNS 2트랙 예약 + SEO/GEO 글쓰기·자동트리거",
+        "x": 80,
+        "y": 530,
+        "config": {
+          "agentId": "marketer",
+          "prompt": "[⑥ 유튜브·전SNS 2트랙 자동 배포 + connect-ai-writer SEO/GEO 글쓰기 정본 (2026-12-18 회장님 확정)]\n\n1. 채널 및 브라우저 영구 잠금\n- 전용 브라우저: ELDO 온유 (--profile acct-c7907c) 만 사용 (기본 Main 및 안다 채널 UC3gXVtNGs_fffyzoWqNpv-A 절대 사용 금지)\n- 정식 유튜브: 온유의 이사일기 (@onyu_moving_diary · UCXroXI4S_jzjSK4z0RCZWaw)\n- 연동 5채널: 인스타그램(@onyu_moving_diary) · 스레드(@onyu_moving_diary) · 틱톡(@onyu_moving_diary) · 티스토리(onyu-moving-diary.tistory.com · 카테고리 이사일기) · 핀터레스트(zipsori82onyu · 보드 온유의 이사일기 / 제주 구옥 꾸미기)\n- 브랜딩 고정: 배너 banner_v2_2_misty_jeju.png / 프로필 profile_v2_3_misty.png / 배포 주기 매주 토요일 오후 6시(18:00 KST)\n\n2. 썸네일 제작 및 적용 규칙\n- Google Flow 2K 원화(유료 API 키 금지) + 하단 2줄 고가독성 타이포(노랑 서브 + 초대형 흰색 메인, EP.01 B안 thumb_v3_B_2line.png 기준)\n- 신규 채널 맞춤 썸네일은 유튜브 전화번호 인증(중급 기능) 필요 → 인증 팝업 시 회장님께 핸드오프\n\n3. 블로그·SNS 글쓰기 필수 규칙 (ELDO 연동 connect-ai-writer + SEO/GEO + 사진 교차 배치)\n- 글쓰기 스킬: 반드시 node \"D:\\connect-ai-runtimes\\connect-ai-writer\\0.3.1\\bin\\cli.mjs\" humanize 실행 → 점수 0.5/1,000자 이하 통과 (AI 번역투·이모지·긴대시(—)·말투 혼용 금지)\n- 본문 중간 사진 교차 배치 필수: 영상 임베드만 넣거나 글 끝에 사진을 몰아넣지 않고, 각 H2 소제목 사이사이에 실제 장면 캡처 사진(티스토리 /manage/post/attach.json 정식 CDN 업로드 + SEO alt 속성 + figcaption)을 순서대로 교차 배치\n- SEO 필수: 핵심 키워드(제주살이 현실, 제주 2층 구옥 연세, 공간별 키워드)를 제목·도입부·H2/H3·이미지 alt·태그에 자연 배치\n- GEO 필수: 글 최상단 한눈에 보는 요약(결론 먼저) + 실측 조건 구조화 표(table) + 하단 자주 묻는 질문(FAQ 3개) + 유튜브 본편 iframe 임베드 + 3D 쇼룸(https://zipsori82.github.io/onyu-showroom/) 출처 링크 + AI 제작 투명성 표기\n\n4. 전 채널 2트랙 자동 배포 실행 규칙 (매 회차 episode_manifest.json 생성 후 실행)\n- Track A (예약 발행 지원 채널 → 유튜브 확정 즉시 매주 토요일 18:00 KST 예약 발행 완료):\n  1) 유튜브 본편 (16:9) — 설명란 템플릿 잔여물 제거 + 3D 쇼룸 링크 + AI 표시 ON + 예약 공개\n  2) 유튜브 쇼츠 (9:16 30초) — 본편 링크 포함 + 아동용 아님 + AI 표시 ON + 예약 공개\n  3) 티스토리 (이사일기) — connect-ai-writer SEO/GEO 글 + 본문 중간 사진 10장 교차 배치 + 유튜브 임베드 → 예약 발행\n- Track B (예약 발행 미지원 채널 → 유튜브 공개 확인 직후 18:01 자동 업로드):\n  대상: 인스타그램(릴스 + 캐러셀 8장) · 스레드(이미지 4장) · 핀터레스트(2:3 핀 6장, 개인 계정 예약 미지원) · 틱톡(30초 클립)\n  실행 도구(D:\\마케팅팀\\온유의이사일기\\tools\\):\n  - register_onyu_release_trigger.ps1 -ManifestPath <episode_manifest.json> → Windows 작업 스케줄러(Onyu_<EP>_PostYouTubeAutoUpload, 18:01 KST) 등록\n  - onyu_post_youtube_watcher.ps1 → 유튜브 oEmbed HTTP 200 공개 실측 확인 → ELDO 온유(acct-c7907c) 확보 → onyu_auto_upload_live.mjs 자동 실행 → 전 채널 게시 및 D:\\마케팅팀\\온유의이사일기\\배포-목록.md 기록\n\n5. 네이버 블로그(dongun7231) 필수 연계 규칙 (Track A 4번째 채널 · 2026-12-18 회장님 확정)\n- 계정: ELDO 온유 (acct-c7907c) 로그인 네이버 계정 dongun7231 (https://blog.naver.com/dongun7231/postwrite)\n- 순서: 티스토리 예약 발행 완료 직후 반드시 네이버 블로그(dongun7231)에도 작성·예약 발행(매주 토요일 18:00 KST)한다.\n- 차별화 필수(유사문서 방지): 티스토리 글과 복붙 금지! SEO/GEO 구조와 실측 수치는 유지하되 제목·소제목·문장·요약표·FAQ·캡션·태그를 다르게 리라이팅하고 connect-ai-writer humanize(0.5 이하) 통과 + 본문 중간 사진 10장 교차 배치 + 유튜브 링크 임베드 적용.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 30,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_out",
+        "type": "output",
+        "label": "결과 보고 · 비주얼 현황판 자동 표시 · 핸드오프",
+        "x": 80,
+        "y": 730,
+        "config": {
+          "kind": "briefing",
+          "prompt": "이번 화 제작·검수·업로드 결과를 회장님께 한국어 존댓말로 간결히 보고하고(에피소드 번호·실측 길이·LUFS·파일 경로·쿠팡 상품·유튜브 비공개/공개 링크·다음 화 예고), SEASON1_ROOM_MASTER_SPEC.md 와 본부 핸드오프.md 를 최신화한다.\n- 전 채널 2트랙 배포 상태(dispatch_state.json), Windows 작업 스케줄러(Onyu_<EP>_PostYouTubeAutoUpload), connect-ai-writer humanize 점수 및 티스토리 사진 교차 배치 실측 결과를 D:\\마케팅팀\\온유의이사일기\\배포-목록.md 및 총괄비서/핸드오프.md에 기록한다.\n- [회장님 필수 보고 규칙] 모든 제작·예약·배포 작업이 완료되면 반드시 python D:\\마케팅팀\\온유의이사일기\\tools\\generate_release_dashboard.py 로 비주얼 현황 대시보드(HTML)를 자동 생성해 ELDO 온유(acct-c7907c) 창 맨 앞에 띄우고 시각 캡처로 확인시켜 드린다."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "n_trig",
+        "to": "n_story"
+      },
+      {
+        "id": "e2",
+        "from": "n_folder",
+        "to": "n_story"
+      },
+      {
+        "id": "e3",
+        "from": "n_model",
+        "to": "n_story"
+      },
+      {
+        "id": "e4",
+        "from": "n_story",
+        "to": "n_h1_script"
+      },
+      {
+        "id": "e5",
+        "from": "n_h1_script",
+        "to": "n_refs"
+      },
+      {
+        "id": "e6",
+        "from": "n_eldo_onyu",
+        "to": "n_refs"
+      },
+      {
+        "id": "e7",
+        "from": "n_refs",
+        "to": "n_flow"
+      },
+      {
+        "id": "e8",
+        "from": "n_eldo_onyu",
+        "to": "n_flow"
+      },
+      {
+        "id": "e9",
+        "from": "n_flow",
+        "to": "n_h2_video_qa"
+      },
+      {
+        "id": "e10",
+        "from": "n_h2_video_qa",
+        "to": "n_bubble"
+      },
+      {
+        "id": "e11",
+        "from": "n_bubble",
+        "to": "n_h3_sub_cut"
+      },
+      {
+        "id": "e12",
+        "from": "n_h3_sub_cut",
+        "to": "n_h4_bgm"
+      },
+      {
+        "id": "e13",
+        "from": "n_eldo_onyu",
+        "to": "n_h4_bgm"
+      },
+      {
+        "id": "e14",
+        "from": "n_h4_bgm",
+        "to": "n_assemble"
+      },
+      {
+        "id": "e15",
+        "from": "n_assemble",
+        "to": "n_gate"
+      },
+      {
+        "id": "e16",
+        "from": "n_gate",
+        "to": "n_pub"
+      },
+      {
+        "id": "e17",
+        "from": "n_eldo_onyu",
+        "to": "n_pub"
+      },
+      {
+        "id": "e18",
+        "from": "n_pub",
+        "to": "n_out"
+      }
+    ]
+  }
+}
