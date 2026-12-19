@@ -23,9 +23,10 @@
       "verifiedUrl": "https://onyu-moving-diary.tistory.com/manage/posts/"
     },
     "pinterest": {
-      "status": "pending_post_youtube",
-      "mode": "track_b_auto_after_yt",
-      "reason": "개인 계정으로 예약 기능 미제공 → 18:01 자동 게시"
+      "status": "published_live",
+      "mode": "post_youtube_auto",
+      "count": 6,
+      "at": "2026-12-19T09:03:24.331Z"
     },
     "tiktok": {
       "status": "scheduled",
@@ -38,16 +39,19 @@
       ]
     },
     "threads": {
-      "status": "pending_post_youtube",
-      "mode": "track_b_auto_after_yt"
+      "status": "published_live",
+      "mode": "post_youtube_auto",
+      "at": "2026-12-19T09:01:22.702Z"
     },
     "instagram_reels": {
-      "status": "pending_post_youtube",
-      "mode": "track_b_auto_after_yt"
+      "status": "published_live",
+      "mode": "post_youtube_auto",
+      "at": "2026-12-19T10:29:16.999Z"
     },
     "instagram_carousel": {
-      "status": "pending_post_youtube",
-      "mode": "track_b_auto_after_yt"
+      "status": "published_live",
+      "mode": "post_youtube_auto",
+      "at": "2026-12-19T10:28:01.998Z"
     },
     "naver_blog": {
       "status": "scheduled",
@@ -58,5 +62,6 @@
       "urlAfter": "https://blog.naver.com/PostList.naver?blogId=dongun7231&Redirect=List&logNo=224522099295&isAfterWrite=true&isMrblogPost=false&isHappyBeanLeverage=false&contentLength=52850",
       "imagesCount": 9
     }
-  }
+  },
+  "updatedAt": "2026-12-19T10:29:17.025Z"
 }

@@ -129,37 +129,51 @@ async function publishInstagram(kind, filePaths, caption) {
   await p.goto('https://www.instagram.com/', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await p.waitForTimeout(4500);
 
-  // Click "만들기" (Create)
+  // Click "만들기" / "새로운 게시물" (supports both expanded text sidebar and collapsed SVG icon sidebar; must be visible on-screen!)
   const createBtn = await p.evaluate(() => {
-    const els = Array.from(document.querySelectorAll('a, div[role="button"], span'));
+    const svgs = Array.from(document.querySelectorAll('svg[aria-label]'));
+    for (const s of svgs) {
+      const lbl = (s.getAttribute('aria-label') || '').trim();
+      if (/^(만들기|새로운 게시물|Create|New post)$/i.test(lbl)) {
+        const r = s.getBoundingClientRect();
+        if (r.width > 10 && r.height > 10 && r.x >= 0 && r.x < 300 && r.y > 0 && r.y < window.innerHeight) {
+          return { x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2), via: 'svg:' + lbl };
+        }
+      }
+    }
+    const els = Array.from(document.querySelectorAll('a, div[role="button"], button, span'));
     for (const el of els) {
       const t = (el.innerText || el.getAttribute('aria-label') || '').trim();
       if (/^(만들기|새로운 게시물|Create|New post)$/i.test(t)) {
         const r = el.getBoundingClientRect();
-        if (r.width > 12 && r.height > 12 && r.x < 300) return { x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2) };
+        if (r.width > 12 && r.height > 12 && r.x >= 0 && r.x < 300 && r.y > 0 && r.y < window.innerHeight) {
+          return { x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2), via: 'el:' + t };
+        }
       }
     }
     return null;
   });
   if (!createBtn) throw new Error('Instagram Create button not found');
+  console.log('IG_CREATE_BTN:', JSON.stringify(createBtn));
   await p.mouse.click(createBtn.x, createBtn.y);
-  await p.waitForTimeout(2000);
+  await p.waitForTimeout(2200);
 
-  // If submenu ("게시물") appears, click it
+  // If submenu ("게시물" / "Post") appears, click it
   const subPost = await p.evaluate(() => {
-    const els = Array.from(document.querySelectorAll('a, div[role="button"], span'));
+    const els = Array.from(document.querySelectorAll('a, div[role="button"], button, span'));
     for (const el of els) {
       const t = (el.innerText || '').trim();
       if (/^(게시물|Post)$/i.test(t)) {
         const r = el.getBoundingClientRect();
-        if (r.width > 20 && r.height > 16 && r.x < 350) return { x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2) };
+        if (r.width > 16 && r.height > 14 && r.x < 360) return { x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2), t };
       }
     }
     return null;
   });
   if (subPost) {
+    console.log('IG_SUB_POST:', JSON.stringify(subPost));
     await p.mouse.click(subPost.x, subPost.y);
-    await p.waitForTimeout(2000);
+    await p.waitForTimeout(2200);
   }
 
   // Attach file(s) via DataTransfer on Instagram's file input
@@ -168,9 +182,9 @@ async function publishInstagram(kind, filePaths, caption) {
     mime: fp.toLowerCase().endsWith('.mp4') ? 'video/mp4' : 'image/jpeg',
     b64: fs.readFileSync(fp).toString('base64')
   }));
-  await p.evaluate((items) => {
+  const attachOk = await p.evaluate((items) => {
     const inp = document.querySelector('form input[type="file"], div[role="dialog"] input[type="file"], input[type="file"]');
-    if (!inp) return;
+    if (!inp) return false;
     const dt = new DataTransfer();
     for (const it of items) {
       const bin = atob(it.b64);
@@ -180,11 +194,14 @@ async function publishInstagram(kind, filePaths, caption) {
     }
     inp.files = dt.files;
     inp.dispatchEvent(new Event('change', { bubbles: true }));
+    return inp.files.length;
   }, filesData);
-  await p.waitForTimeout(4500);
+  console.log('IG_ATTACHED_COUNT:', attachOk, 'kind:', kind);
+  if (!attachOk) throw new Error(`Instagram file input not found for ${kind}`);
+  await p.waitForTimeout(kind === 'reels' ? 6500 : 4500);
 
   // Click "확인" if Reels notice appears, then click "다음" twice
-  for (let step = 0; step < 3; step++) {
+  for (let step = 0; step < 4; step++) {
     const nextPos = await p.evaluate(() => {
       const dlg = document.querySelector('div[role="dialog"]') || document;
       const btns = Array.from(dlg.querySelectorAll('button, div[role="button"]'));
@@ -198,14 +215,15 @@ async function publishInstagram(kind, filePaths, caption) {
       return null;
     });
     if (!nextPos) break;
+    console.log('IG_STEP_CLICK:', step, nextPos.t);
     await p.mouse.click(nextPos.x, nextPos.y);
-    await p.waitForTimeout(2200);
+    await p.waitForTimeout(2500);
   }
 
   // Enter caption
   const capBox = await p.evaluate(() => {
     const dlg = document.querySelector('div[role="dialog"]') || document;
-    const el = dlg.querySelector('div[role="textbox"][contenteditable="true"], textarea');
+    const el = dlg.querySelector('div[role="textbox"][contenteditable="true"], div[aria-label*="문구"], div[aria-label*="caption"], textarea');
     if (!el) return null;
     const r = el.getBoundingClientRect();
     return { x: Math.round(r.x + 25), y: Math.round(r.y + 20) };
@@ -225,14 +243,24 @@ async function publishInstagram(kind, filePaths, caption) {
       const t = (b.innerText || '').trim();
       if (/^(공유하기|공유|Share)$/i.test(t)) {
         const r = b.getBoundingClientRect();
-        if (r.width > 20 && r.height > 16) return { x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2) };
+        if (r.width > 20 && r.height > 16) return { x: Math.round(r.x + r.width/2), y: Math.round(r.y + r.height/2), t };
       }
     }
     return null;
   });
   if (!sharePos) throw new Error(`Instagram Share button not found for ${kind}`);
+  console.log('IG_SHARE_CLICK:', sharePos.t);
   await p.mouse.click(sharePos.x, sharePos.y);
-  await p.waitForTimeout(kind === 'reels' ? 12000 : 8000);
+  // Poll until Instagram confirms "공유되었습니다" / "shared" (up to 60s for video transcoding)
+  for (let w = 0; w < 20; w++) {
+    await p.waitForTimeout(3000);
+    const doneTxt = await p.evaluate(() => (document.querySelector('div[role="dialog"]')?.innerText || '').slice(0, 120));
+    if (/공유되었습니다|shared/i.test(doneTxt)) {
+      console.log('IG_SHARE_CONFIRMED:', doneTxt.replace(/\n/g, ' '));
+      break;
+    }
+  }
+  await p.screenshot({ path: `D:\\마케팅팀\\온유의이사일기\\tools\\_ig_after_${kind}.png` });
 }
 
 if (state.channels?.instagram_reels?.status === 'pending_post_youtube') {
