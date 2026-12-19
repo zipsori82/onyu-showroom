@@ -35,12 +35,14 @@ export function setupSky(scene, mobile) {
   let night = false;
   // 밤이면 하늘·안개·빛을 낮추고 구름을 숨긴다
   const set = (n, inside) => {
-    night = n; dome.visible = !n;
-    scene.background = n ? SKY.night : SKY.day; scene.fog.color.set(n ? 0x2a2c31 : 0xdcded8);
+    night = n;
+    // 실사 하늘(skyfx.js)이 켜져 있으면 하늘 바탕·안개·그림 구름은 그쪽이 맡는다
+    if (!set.fxOn) { dome.visible = !n; scene.background = n ? SKY.night : SKY.day; if (scene.fog) scene.fog.color.set(n ? 0x2a2c31 : 0xdcded8); }
     // 밤에는 하늘빛을 푸르스름하게·땅빛을 회갈색으로(방 전체가 주황으로 덮이던 것, 12/19 3차 검수)
     hemi.color.set(n ? 0xaab4c8 : 0xeef1f2); hemi.groundColor.set(n ? 0x5a554e : 0x8d7d64);
     hemi.intensity = n ? (inside ? 0.34 : 0.22) : 0.92; sun.intensity = n ? 0 : 2.9;
   };
   set.tick = (t) => { if (!night) ct.offset.x = t * 0.002; };
+  set.dome = dome; set.sunLight = sun; set.fxOn = false;
   return set;
 }

@@ -14,6 +14,7 @@ import { Sound } from './audio.js';
 import { makeUI, pinSprite } from './ui.js';
 import { setupSky } from './sky.js';
 import { setupPick, updatePins } from './pick.js';
+import { setupSkyFx } from './skyfx.js';
 
 const Q = new URLSearchParams(location.search);
 const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
@@ -28,6 +29,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(mobile ? 70 : 62, 1, 0.05, 140);
 
 const setNight = setupSky(scene, mobile);
+const skyFx = setupSkyFx({ renderer, scene, camera, setNight, mobile });
 
 const ui = makeUI({ onView: (v) => setView(v), onStage: (d) => setStage(stageIdx + d), onGo: () => goRoom(), onSound: () => toggleSound(), onStart: (s) => start(s) });
 const sound = new Sound();
@@ -144,7 +146,7 @@ function loop(now) {
 
   placeCamera(camera, p, ctl, mode, blockers, dt);
   onyu.sun = !night && !inside; onyu.update(camera, lightLevel);
-  renderer.render(scene, camera);
+  skyFx.render(dt, !night);
   requestAnimationFrame(loop);
 }
 

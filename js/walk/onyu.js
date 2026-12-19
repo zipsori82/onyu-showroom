@@ -24,7 +24,8 @@ export class Onyu {
     this.shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.46), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.position.y = 0.012; this.group.add(this.shadow);
     // 가장자리를 부드럽게 섞는다(딱 자르는 alphaTest 0.35 를 쓰면 계단 같은 테두리 선이 생김)
-    this.mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+    // 깊이를 남겨야 실사 하늘(skyfx)이 온유 머리 위에 하늘·구름을 덧칠하지 않음(12/19)
+    this.mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, depthWrite: true, toneMapped: false });
     this.card = null;
   }
 
