@@ -32,7 +32,7 @@ export class Onyu {
     const meta = await (await fetch(this.base + 'sprites.json', { cache: 'no-cache' })).json();
     const L = new THREE.TextureLoader();
     await Promise.all(Object.entries(meta).map(async ([k, m]) => {
-      const t = await L.loadAsync(this.base + k + '.webp?v=4');
+      const t = await L.loadAsync(this.base + k + '.webp?v=5');
       t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
       t.anisotropy = 4; t.repeat.set(1 / m.cols, 1 / m.rows);
       this.sheets[k] = { t, ...m };

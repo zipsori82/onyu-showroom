@@ -7,7 +7,7 @@
   "face": 0,
   "src": "back_walk_1.mp4",
   "loop": 1.458,
-  "err": 0.0099
+  "err": 0.0079
  },
  "walk_qback": {
   "frames": 16,
@@ -27,7 +27,7 @@
   "face": 1,
   "src": "side_walk.mp4",
   "loop": 1.458,
-  "err": 0.0135
+  "err": 0.0137
  },
  "walk_qfront": {
   "frames": 16,
@@ -37,7 +37,7 @@
   "face": 1,
   "src": "q_front_walk.mp4",
   "loop": 1.458,
-  "err": 0.0344
+  "err": 0.0338
  },
  "walk_front": {
   "frames": 16,
@@ -47,7 +47,7 @@
   "face": 0,
   "src": "front_walk.mp4",
   "loop": 1.458,
-  "err": 0.0086
+  "err": 0.0073
  },
  "stairs": {
   "frames": 16,
@@ -56,8 +56,8 @@
   "fps": 16,
   "face": 0,
   "src": "back_stairs.mp4",
-  "loop": 1.375,
-  "err": 0.0152
+  "loop": 1.417,
+  "err": 0.0142
  },
  "idle": {
   "frames": 24,

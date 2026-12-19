@@ -36,7 +36,8 @@ def key(f):
     border = np.concatenate([ycc[:20].reshape(-1, 3), ycc[:, :20].reshape(-1, 3), ycc[:, -20:].reshape(-1, 3)])
     kc = np.median(border[:, 1:], axis=0)
     d = np.hypot(ycc[..., 1] - kc[0], ycc[..., 2] - kc[1])
-    a = np.clip((d - 14) / 22, 0, 1)
+    # 그늘진 뒷다리 바짓단(배경보다 붉은 기 Cr +15~25)이 반투명 얼룩이 되던 것을 막으려 더 민감하게(12/19 3차 검수, 옛 (d-14)/22)
+    a = np.clip((d - 8) / 13, 0, 1)
     # 초록이 강한 곳(g 가 r·b 보다 훨씬 큼)은 확실히 배경
     b, g, r = [f[..., i].astype(np.float32) for i in range(3)]
     # 둘째 잣대 '초록 세기'(초록 - 빨강·파랑 평균): 초록빛이 비친 크림색 바짓단이 배경으로 깎이던 것을 살림(12/19)
@@ -58,8 +59,8 @@ def key(f):
         core = cv2.erode(body, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))  # 가장자리 3px 만 부드럽게
         a = np.maximum(a, core.astype(np.float32))
     a = cv2.GaussianBlur(a, (3, 3), 0)
-    spill = np.maximum(g - np.maximum(r, b) * 1.02, 0)  # 초록 번짐 빼기(머리카락·옷 가장자리)
-    g2 = g - spill
+    # 초록 번짐 빼기: 크림색 옷은 초록이 빨강보다 낮아야 함 → 연두빛 바지를 크림색으로(12/19 3차 검수)
+    g2 = np.minimum(g, np.maximum(r * 0.985, b))
     out = np.dstack([r, g2, b]).clip(0, 255).astype(np.uint8)
     return out, (a * 255).astype(np.uint8)
 

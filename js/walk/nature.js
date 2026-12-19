@@ -88,7 +88,7 @@ export function buildNature(parent, world, H, mobile, pots = []) {
 
   // ── 덤불(돌담 안쪽·대문 옆·화분) ──
   const bush = [];
-  const shrub = (x, y, z, r) => { for (let k = 0; k < 14; k++) { const a = R() * 6.28, b = R() * 1.4; bush.push([new THREE.Vector3(x + Math.cos(a) * Math.sin(b) * r * 0.7, y + Math.cos(b) * r * 0.6, z + Math.sin(a) * Math.sin(b) * r * 0.7), r * (0.8 + R() * 0.4), R() * 6.28, 0.55 + 0.45 * Math.cos(b)]); } };
+  const shrub = (x, y, z, r) => { for (let k = 0; k < 24; k++) { const a = R() * 6.28, b = R() * 1.4; bush.push([new THREE.Vector3(x + Math.cos(a) * Math.sin(b) * r * 0.75, y + Math.cos(b) * r * 0.6, z + Math.sin(a) * Math.sin(b) * r * 0.75), r * (0.5 + R() * 0.3), R() * 6.28, 0.55 + 0.45 * Math.cos(b)]); } };
   for (let x = -2.2; x < 10.2; x += 1.8 + R() * 1.6) shrub(x, 0.3, 13.3 - R() * 0.3, 0.35 + R() * 0.25);
   for (let x = 14.2; x < 17.5; x += 1.9) shrub(x, 0.3, 13.3, 0.4 + R() * 0.2);
   for (let z = -5; z < 12; z += 2.4 + R() * 2) { shrub(-2.4, 0.3, z, 0.35 + R() * 0.25); shrub(17.4, 0.3, z, 0.35 + R() * 0.25); }

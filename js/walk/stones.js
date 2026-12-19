@@ -24,9 +24,11 @@ function rockGeo(seed, detail) {
 // 현무암 표면: 회흑색 + 작은 숨구멍
 function basaltTex() {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), R = rnd(3);
-  g.fillStyle = '#5e5d5a'; g.fillRect(0, 0, 256, 256);   // 검회색 현무암
+  // 12/19 3차 검수 '새까만 돌' → 햇빛에 바랜 회흑색(실제 제주 돌담은 사진에서 짙은 회색, 바랜 면은 밝은 회색)
+  g.fillStyle = '#74726d'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(${150 + R() * 30 | 0},${148 + R() * 30 | 0},${140 + R() * 28 | 0},0.22)`; g.beginPath(); g.ellipse(R() * 256, R() * 256, 8 + R() * 26, 5 + R() * 16, R() * 3, 0, 7); g.fill(); } // 바랜 면
   for (let i = 0; i < 5000; i++) { const v = 60 + R() * 60; g.fillStyle = `rgba(${v | 0},${v + 1 | 0},${v + 2 | 0},0.5)`; g.fillRect(R() * 256, R() * 256, 2, 2); }
-  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(22,22,21,${0.4 + R() * 0.45})`; g.beginPath(); g.arc(R() * 256, R() * 256, 0.6 + R() * 2.2, 0, 7); g.fill(); } // 숨구멍(크기 섞어서)
+  for (let i = 0; i < 2000; i++) { g.fillStyle = `rgba(30,29,28,${0.35 + R() * 0.4})`; g.beginPath(); g.arc(R() * 256, R() * 256, 0.6 + R() * 2.2, 0, 7); g.fill(); } // 숨구멍(크기 섞어서)
   for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(120,128,96,0.25)'; g.beginPath(); g.arc(R() * 256, R() * 256, 2 + R() * 6, 0, 7); g.fill(); } // 이끼 얼룩
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 }
@@ -35,7 +37,7 @@ function basaltTex() {
 export function stoneWalls(parent, segs, mobile) {
   const R = rnd(42), geos = [11, 23, 37, 51].map(sd => rockGeo(sd, mobile ? 1 : 2));
   const bt = basaltTex(); bt.repeat.set(2, 2);
-  const mat = new THREE.MeshStandardMaterial({ map: bt, bumpMap: bt, bumpScale: 2.5, roughness: 0.97, color: 0xcfcdca });
+  const mat = new THREE.MeshStandardMaterial({ map: bt, bumpMap: bt, bumpScale: 2.5, roughness: 0.97, color: 0xeeebe6 });
   const list = geos.map(() => []);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), p = new THREE.Vector3();
   for (const [x0, z0, x1, z1, hgt] of segs) {

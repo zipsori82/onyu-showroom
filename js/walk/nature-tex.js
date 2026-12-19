@@ -35,10 +35,11 @@ export const needleTex = () => tex(256, 256, (g, w, h) => {
 // 동백·사철 같은 반질한 잎 덩어리: 어두운 초록 타원 잎 + 위쪽 반사광
 export const leafTex = () => tex(256, 256, (g, w, h) => {
   const r = rnd(11);
-  for (let i = 0; i < 1300; i++) {
+  // 12/19 3차 검수 '양배추 같은 덤불' → 잎을 더 작고 많게(잎 하나 = 판의 2% 남짓)
+  for (let i = 0; i < 2600; i++) {
     const a = r() * Math.PI * 2, d = Math.pow(r(), 0.55) * 0.45;
     const x = w / 2 + Math.cos(a) * d * w, y = h / 2 + Math.sin(a) * d * h * 0.9;
-    const L = 5 + r() * 5, W = L * 0.48, rot = r() * Math.PI;
+    const L = 3 + r() * 3.5, W = L * 0.5, rot = r() * Math.PI;
     const top = 1 - y / h;
     const v = 52 + top * 58 + r() * 24;   // 너무 어두우면 덤불 속이 검게 보임
     g.save(); g.translate(x, y); g.rotate(rot);
@@ -64,3 +65,14 @@ export const barkTex = () => {
   }, true);
   t.repeat.set(1, 3); return t;
 };
+
+// 골목 아스팔트: 잔자갈 결 + 기운 자국 + 양쪽 가장자리 흙·물 얼룩(무늬 없는 회색 띠가 게임 같다는 3차 검수 지적)
+export const asphaltTex = () => tex(1024, 256, (g, w, h) => {
+  const r = rnd(19); g.fillStyle = '#6b6965'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 26000; i++) { const v = 70 + r() * 70; g.fillStyle = `rgba(${v | 0},${v - 2 | 0},${v - 5 | 0},0.5)`; g.fillRect(r() * w, r() * h, 1 + r() * 1.5, 1 + r() * 1.5); }
+  for (let i = 0; i < 14; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '40,40,40' : '130,128,122'},0.05)`; g.fillRect(r() * w, h * (0.15 + r() * 0.6), 30 + r() * 120, 18 + r() * 50); }
+  g.strokeStyle = 'rgba(30,30,30,0.45)'; g.lineWidth = 1.2;
+  for (let i = 0; i < 9; i++) { let x = r() * w, y = h * (0.2 + r() * 0.6); g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 7; k++) { x += (r() - 0.3) * 22; y += (r() - 0.5) * 16; g.lineTo(x, y); } g.stroke(); }
+  for (const [y0, y1] of [[0, 34], [h - 34, h]]) { const gr = g.createLinearGradient(0, y0, 0, y1); const out = y0 === 0;
+    gr.addColorStop(out ? 0 : 1, 'rgba(112,98,78,0.55)'); gr.addColorStop(out ? 1 : 0, 'rgba(112,98,78,0)'); g.fillStyle = gr; g.fillRect(0, y0, w, 34); }
+}, true);

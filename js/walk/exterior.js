@@ -4,6 +4,7 @@ import * as TX from './textures.js';
 import { texMat, box } from './house.js';
 import { buildNature } from './nature.js';
 import { stoneWalls } from './stones.js';
+import { asphaltTex } from './nature-tex.js';
 
 const M = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.9 }, o));
 
@@ -17,8 +18,9 @@ export function buildExterior(scene, world, H, mobile) {
   ground.rotation.x = -Math.PI / 2; ground.position.set(8, -0.01, 4.6); ground.receiveShadow = true; g.add(ground);
   const yard = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), texMat(TX.concrete, 14, 7, [2, 2]));
   yard.rotation.x = -Math.PI / 2; yard.position.set(5.5, 0.005, 10.3); yard.receiveShadow = true; g.add(yard);
-  const street = new THREE.Mesh(new THREE.PlaneGeometry(80, 4), M({ color: 0x6c6a66 }));
-  street.rotation.x = -Math.PI / 2; street.position.set(5, 0.004, 15.6); g.add(street);
+  const at = asphaltTex(); at.repeat.set(16, 1);
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(80, 4), M({ map: at, roughness: 0.95 }));
+  street.rotation.x = -Math.PI / 2; street.position.set(5, 0.004, 15.6); street.receiveShadow = true; g.add(street);
 
   // 제주 현무암 돌담(마당 앞, 가운데 대문 자리 열림)
   const segs = [];
@@ -104,7 +106,7 @@ export function buildExterior(scene, world, H, mobile) {
     x.globalCompositeOperation = 'source-over';
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
   };
-  [[44, 14, 5, '#7d8f7c', 0.9], [34, 11, 9, '#5f735d', 0.8]].forEach(([rad, hh, sd, col, top]) => {
+  [[44, 10, 5, '#7d8f7c', 0.85], [34, 7, 9, '#5f735d', 0.75]].forEach(([rad, hh, sd, col, top]) => {
     const ring = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, hh, 96, 1, true),
       new THREE.MeshBasicMaterial({ map: forest(sd, col, top), side: THREE.BackSide, transparent: true, alphaTest: 0.5, depthWrite: true }));
     ring.position.set(8, hh / 2 - 0.6, 4.6); g.add(ring);

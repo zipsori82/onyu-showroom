@@ -13,7 +13,7 @@ import { Tour, angleDiff } from './tour.js';
 import { Sound } from './audio.js';
 import { makeUI, pinSprite } from './ui.js';
 import { setupSky } from './sky.js';
-import { setupPick } from './pick.js';
+import { setupPick, updatePins } from './pick.js';
 
 const Q = new URLSearchParams(location.search);
 const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
@@ -70,7 +70,7 @@ async function boot() {
   addEventListener('message', (e) => { if (e.data && e.data.type === 'onyu:goRoom') goRoom(); });
   requestAnimationFrame(loop);
 }
-const ctx = {}; const pinRay = new THREE.Raycaster(), pinDir = new THREE.Vector3();
+const ctx = {};
 
 function setView(v) { mode = v; ui.setView(v); onyu.visible = v === 'tp'; if (v === 'fp') ctl.pitch = Math.max(-0.5, Math.min(0.4, ctl.pitch)); }
 function setStage(i) {
@@ -140,11 +140,7 @@ function loop(now) {
   setNight(night, inside); if (setNight.tick) setNight.tick(now / 1000); if (ctx.hall) ctx.hall.intensity = night ? 0.3 : 1.5;
   windowViews.forEach(m => { m.visible = inside; m.material.color.set(night ? 0x1e2430 : 0xffffff); });
   const lightLevel = night ? (room.state.lampOn && inRoom ? 0.62 : 0.35) : inside ? 0.96 : 1.04;
-  pins.forEach(sp => {
-    const pn = sp.userData.pin, rr = sp.userData.room, L = sp.position.distanceTo(camera.position);
-    sp.visible = started && rr.state.stage >= (pn.from || 0) && L < 7;
-    if (sp.visible) { pinRay.set(camera.position, pinDir.subVectors(sp.position, camera.position).normalize()); pinRay.far = L - 0.1; sp.visible = !pinRay.intersectObjects(blockers, false).length; } // 벽 뒤 핀은 숨김
-  });
+  updatePins(pins, camera, blockers, onyu, started);
 
   placeCamera(camera, p, ctl, mode, blockers, dt);
   onyu.sun = !night && !inside; onyu.update(camera, lightLevel);

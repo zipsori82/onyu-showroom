@@ -36,3 +36,16 @@ export function setupPick({ ctl, canvas, camera, pins, rooms, onyu, ui, sound, g
     card(rr, o.userData.product, `${rr.room.label} 속 그 물건`);
   };
 }
+
+// 핀 보이기: 이 방 단계·7m 안에서만, 벽 뒤나 온유 몸 뒤에 있으면 숨김(핀은 맨 위에 그려져 온유 머리 위에 찍혀 보였음, 12/19 3차 검수)
+const pinRay = new THREE.Raycaster(), pinDir = new THREE.Vector3();
+export function updatePins(pins, camera, blockers, onyu, started) {
+  const body = onyu.card && onyu.group.visible && onyu.card.visible ? [onyu.card] : [];
+  pins.forEach(sp => {
+    const pn = sp.userData.pin, rr = sp.userData.room, L = sp.position.distanceTo(camera.position);
+    sp.visible = started && rr.state.stage >= (pn.from || 0) && L < 7;
+    if (!sp.visible) return;
+    pinRay.set(camera.position, pinDir.subVectors(sp.position, camera.position).normalize()); pinRay.far = L - 0.1;
+    sp.visible = !pinRay.intersectObjects(blockers.concat(body), false).length;
+  });
+}

@@ -24,7 +24,8 @@ export const TYPES = {
     bx(w, 0.03, d, o, w / 2, h - 0.015, d / 2, g); bx(w, 0.02, d, o, w / 2, 0.12, d / 2, g);
     bx(0.02, h - 0.03, d, o, 0.01, (h - 0.03) / 2, d / 2, g); bx(0.02, h - 0.03, d, o, w - 0.01, (h - 0.03) / 2, d / 2, g);
     bx(w, h - 0.03, 0.02, o, w / 2, (h - 0.03) / 2, 0.01, g);
-    return { g, pin: [w / 2, h + 0.45, d / 2], hit: [0, w, 0, d, h] };
+    // 핀은 협탁 앞쪽에(위에 두면 무드등 핀과 겹쳐 4·5번이 붙어 보였음)
+    return { g, pin: [w / 2, h * 0.55, d + 0.06], hit: [0, w, 0, d, h] };
   },
   // 플리츠 무드등: 원목 바디 + 웜 베이지 주름 갓, 2700K, 코드 중간 흰 스위치
   lamp(it, ctx) {
@@ -37,7 +38,7 @@ export const TYPES = {
     const pos = shadeGeo.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); const a = Math.atan2(z, x); const k = 1 + 0.06 * Math.cos(a * 18); pos.setX(i, x * k); pos.setZ(i, z * k); }
     shadeGeo.computeVertexNormals();
     const shade = new THREE.Mesh(shadeGeo, shadeMat); shade.position.y = base + h * 0.62 + 0.06; g.add(shade);
-    const light = new THREE.PointLight(0xffc48a, 0, 7, 1.3); light.position.y = base + h * 0.6; light.castShadow = false; g.add(light);
+    const light = new THREE.PointLight(0xffd2a8, 0, 6, 1.5); light.position.y = base + h * 0.6; light.castShadow = false; g.add(light);
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.5, 4), M(0xf4f4f0)); cord.rotation.z = Math.PI / 2; cord.position.set(0.25, base + 0.01, 0.06); g.add(cord);
     const sw = bx(0.035, 0.018, 0.022, M(0xffffff), 0.3, base + 0.012, 0.06, g); sw.userData.lampSwitch = true;
     g.userData.setOn = (on) => { light.intensity = on ? 6 : 0; shadeMat.emissiveIntensity = on ? 1.2 : 0; };
@@ -47,7 +48,7 @@ export const TYPES = {
   curtain(it, ctx) {
     const g = new THREE.Group(), y = it.rodY, x0 = it.x0, x1 = it.x1;
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, x1 - x0 + 0.1, 8), M(0xffffff)); rod.rotation.z = Math.PI / 2; rod.position.set((x0 + x1) / 2, y, 0.08); g.add(rod);
-    const mat = new THREE.MeshStandardMaterial({ color: 0xfbf4e6, roughness: 1, transparent: true, opacity: 0.86, side: THREE.DoubleSide, depthWrite: false, emissive: 0xfff4e2, emissiveIntensity: 0.22 }); // 비치는 쉬폰
+    const mat = new THREE.MeshStandardMaterial({ color: 0xfbf4e6, roughness: 1, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false, emissive: 0xfff4e2, emissiveIntensity: 0.22 }); // 비치는 쉬폰
     const panels = [];
     const half = (x1 - x0) / 2;
     [[x0, x0 + half * 0.55], [x1 - half * 0.55, x1]].forEach(([a, b], k) => {
@@ -55,6 +56,8 @@ export const TYPES = {
       const base = geo.attributes.position.array.slice();
       const m = new THREE.Mesh(geo, mat); m.position.set((a + b) / 2, (y - 0.03) / 2 + 0.03, 0.1); g.add(m);
       panels.push({ m, base, k });
+      // 윗단 심지 띠: 주름 물결이 위 끝에 그대로 드러나 찢긴 종이처럼 보이던 것을 가림(12/19 3차 검수)
+      const head = new THREE.Mesh(new THREE.BoxGeometry(b - a + 0.02, 0.08, 0.05), M(0xf4eddf, { roughness: 1 })); head.position.set((a + b) / 2, y - 0.06, 0.1); g.add(head);
     });
     g.userData.tick = (t, wind) => {
       for (const p of panels) {
