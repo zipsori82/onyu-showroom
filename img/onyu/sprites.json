@@ -1,0 +1,89 @@
+{
+ "walk": {
+  "frames": 16,
+  "cols": 8,
+  "rows": 2,
+  "fps": 16,
+  "face": 0,
+  "src": "back_walk_1.mp4",
+  "loop": 1.458,
+  "err": 0.0099
+ },
+ "walk_qback": {
+  "frames": 16,
+  "cols": 8,
+  "rows": 2,
+  "fps": 16,
+  "face": 1,
+  "src": "q_back_walk.mp4",
+  "loop": 1.333,
+  "err": 0.0108
+ },
+ "walk_side": {
+  "frames": 16,
+  "cols": 8,
+  "rows": 2,
+  "fps": 16,
+  "face": 1,
+  "src": "side_walk.mp4",
+  "loop": 1.458,
+  "err": 0.0135
+ },
+ "walk_qfront": {
+  "frames": 16,
+  "cols": 8,
+  "rows": 2,
+  "fps": 16,
+  "face": 1,
+  "src": "q_front_walk.mp4",
+  "loop": 1.458,
+  "err": 0.0344
+ },
+ "walk_front": {
+  "frames": 16,
+  "cols": 8,
+  "rows": 2,
+  "fps": 16,
+  "face": 0,
+  "src": "front_walk.mp4",
+  "loop": 1.458,
+  "err": 0.0086
+ },
+ "stairs": {
+  "frames": 16,
+  "cols": 8,
+  "rows": 2,
+  "fps": 16,
+  "face": 0,
+  "src": "back_stairs.mp4",
+  "loop": 1.375,
+  "err": 0.0152
+ },
+ "idle": {
+  "frames": 24,
+  "cols": 8,
+  "rows": 3,
+  "fps": 4,
+  "face": 0,
+  "src": "back_idle.mp4",
+  "pingpong": true
+ },
+ "idle_side": {
+  "frames": 24,
+  "cols": 8,
+  "rows": 3,
+  "fps": 4,
+  "face": 1,
+  "src": "side_idle.mp4",
+  "pingpong": true
+ },
+ "idle_front": {
+  "frames": 24,
+  "cols": 8,
+  "rows": 3,
+  "fps": 4,
+  "face": 0,
+  "src": "front_idle.mp4",
+  "pingpong": true
+ }
+}

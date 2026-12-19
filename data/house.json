@@ -1,0 +1,39 @@
+{
+  "_설명": "온유의 시즌 1 집 — 제주 적벽돌 2층 구옥의 2층(16평 투룸). 단위 m. x = 동쪽(오른쪽), z = 남쪽(앞), 2층 바닥 높이 floorY. 창문 벽(작은방 정면 벽)이 북쪽 z=0.",
+  "floorY": 2.8,
+  "wallH": 2.4,
+  "footprint": { "x0": 0, "z0": 0, "x1": 5.6, "z1": 6.8 },
+  "slots": {
+    "bedroom": { "name": "작은방 침실", "x": 0, "z": 0, "w": 2.4, "d": 3.2, "door": { "wall": "south", "from": 1.5, "to": 2.3 }, "view": { "x": 1.75, "z": 1.75, "yaw": 200 } },
+    "room2": { "name": "두 번째 방", "x": 2.4, "z": 0, "w": 3.2, "d": 3.2, "door": { "wall": "south", "from": 2.6, "to": 3.4 }, "view": { "x": 3.0, "z": 2.6, "yaw": 180 } },
+    "living": { "name": "거실", "x": 0, "z": 3.2, "w": 4.4, "d": 3.6, "view": { "x": 3.6, "z": 6.0, "yaw": 135 } },
+    "bath": { "name": "욕실", "x": 4.4, "z": 3.2, "w": 1.2, "d": 2.0, "door": { "wall": "west", "from": 4.0, "to": 4.8 } },
+    "entry": { "name": "2층 현관", "x": 4.4, "z": 5.2, "w": 1.2, "d": 1.6, "view": { "x": 5.0, "z": 6.2, "yaw": 180 } }
+  },
+  "walls": [
+    { "x1": 0, "z1": 0, "x2": 5.6, "z2": 0, "ext": true, "holes": [ { "from": 0.5, "to": 1.9, "y0": 0.9, "y1": 2.0, "win": "bedroom" }, { "from": 3.3, "to": 4.7, "y0": 0.9, "y1": 2.0, "win": "room2" } ] },
+    { "x1": 0, "z1": 6.8, "x2": 5.6, "z2": 6.8, "ext": true, "holes": [ { "from": 4.6, "to": 5.4, "y0": 0, "y1": 2.05, "door": "entrance" }, { "from": 1.2, "to": 2.6, "y0": 1.0, "y1": 2.0, "win": "living" } ] },
+    { "x1": 0, "z1": 0, "x2": 0, "z2": 6.8, "ext": true, "holes": [] },
+    { "x1": 5.6, "z1": 0, "x2": 5.6, "z2": 6.8, "ext": true, "holes": [] },
+    { "x1": 0, "z1": 3.2, "x2": 5.6, "z2": 3.2, "holes": [ { "from": 1.5, "to": 2.3, "y0": 0, "y1": 2.05, "door": "bedroom" }, { "from": 2.6, "to": 3.4, "y0": 0, "y1": 2.05, "door": "room2" } ] },
+    { "x1": 2.4, "z1": 0, "x2": 2.4, "z2": 3.2, "holes": [] },
+    { "x1": 4.4, "z1": 3.2, "x2": 4.4, "z2": 5.2, "holes": [ { "from": 4.0, "to": 4.8, "y0": 0, "y1": 2.05, "door": "bath" } ] },
+    { "x1": 4.4, "z1": 5.2, "x2": 5.6, "z2": 5.2, "holes": [] }
+  ],
+  "stair": { "x0": 5.6, "x1": 9.9, "z0": 6.8, "z1": 8.0 },
+  "landing": { "x0": 4.4, "x1": 5.6, "z0": 6.8, "z1": 8.0 },
+  "start": { "x": 12.5, "z": 13.5, "yaw": 215 },
+  "nav": {
+    "_설명": "온유가 스스로 걸어가는 길(이어진 점). 방 카드를 누르면 가까운 점에서 이 길을 따라 걷는다.",
+    "points": {
+      "street": [12.5, 13.5], "yard": [10.8, 9.4], "stairBottom": [10.3, 7.4], "stairTop": [5.4, 7.4],
+      "door": [5.0, 6.6], "entry": [5.0, 5.9], "living": [3.0, 5.2],
+      "bedroomDoor": [1.9, 3.55], "bedroom": [1.95, 2.75],
+      "room2Door": [3.0, 3.55], "room2": [3.0, 2.4]
+    },
+    "links": [
+      ["street", "yard"], ["yard", "stairBottom"], ["stairBottom", "stairTop"], ["stairTop", "door"], ["door", "entry"], ["entry", "living"],
+      ["living", "bedroomDoor"], ["bedroomDoor", "bedroom"], ["living", "room2Door"], ["room2Door", "room2"]
+    ]
+  }
+}

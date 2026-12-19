@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온유방 3D 쇼룸 · EP01 작은방 침실</title>
+<style>
+  :root{
+    --bg:#f6f1e9; --ink:#3b332b; --sub:#8a7d6e; --line:#d9cdbd;
+    --wall:#f3ead9; --wall-side:#e6dac5; --floor:#d8b98c; --floor-old:#c9b48f;
+    --accent:#2f7a6d; --pin:#e0703a; --card:#fffdf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55}
+  header{max-width:980px;margin:0 auto;padding:28px 20px 8px}
+  header small{color:var(--accent);font-weight:700;letter-spacing:.04em}
+  h1{margin:4px 0 6px;font-size:26px}
+  header p{margin:0;color:var(--sub);font-size:14px}
+  .bar{max-width:980px;margin:14px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+  .bar button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+  .bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .stage-wrap{max-width:980px;margin:0 auto;padding:10px 20px 0;display:grid;grid-template-columns:1fr 300px;gap:18px}
+  @media (max-width:820px){.stage-wrap{grid-template-columns:1fr}}
+  .stage{position:relative;height:520px;perspective:1400px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffaf1,#efe5d6);border-radius:18px;border:1px solid var(--line)}
+  .scene{position:absolute;left:50%;top:52%;width:240px;height:320px;transform-style:preserve-3d;
+    transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-38deg) scale(1.25);transition:transform .8s ease}
+  .stage.top .scene{transform:translate(-50%,-50%) rotateX(0deg) rotateZ(0deg) scale(1.3)}
+  .floor{position:absolute;inset:0;background:
+      repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 20px),var(--floor);transition:background .6s}
+  .empty .floor{background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 20px),var(--floor-old)}
+  .wall{position:absolute;transform-style:preserve-3d;background:var(--wall);border:1px solid rgba(0,0,0,.08);transition:background .6s}
+  .empty .wall{background:#ddd0b4 radial-gradient(circle at 30% 40%,rgba(120,90,40,.18) 0 18px,transparent 19px)}
+  .wall.back{left:0;top:0;width:240px;height:130px;transform-origin:top;transform:rotateX(90deg)}
+  .wall.left{left:0;top:0;width:36px;height:320px;transform-origin:left;transform:rotateY(-90deg)}
+  .wall.left{background:var(--wall-side)}
+  .stage.top .wall{opacity:.35}
+  .win{position:absolute;left:55px;top:40px;width:130px;height:70px;background:linear-gradient(#cfe3d6,#9fc3a8);border:4px solid #fff;box-shadow:inset 65px 0 0 -63px #fff}
+  .curtain{position:absolute;left:44px;top:18px;width:152px;height:96px;background:repeating-linear-gradient(90deg,rgba(255,250,235,.75) 0 6px,rgba(245,236,214,.85) 6px 12px);border-bottom:3px solid #fff;transition:opacity .5s}
+  .box{position:absolute;transform-style:preserve-3d;transition:opacity .6s}
+  .box i{position:absolute;display:block}
+  .empty .furn{opacity:0;pointer-events:none}
+  .bed{left:2px;top:2px;width:110px;height:200px}
+  .bed .top{inset:0;background:#efe3cf;border-radius:4px;transform:translateZ(28px);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  .bed .pil{left:10px;top:8px;width:40px;height:24px;background:#fbf5ea;border-radius:6px;transform:translateZ(36px)}
+  .bed .pil.b{left:60px}
+  .bed .duvet{left:0;top:52px;width:110px;height:148px;background:#e2d0b2;border-radius:4px;transform:translateZ(32px)}
+  .bed .side{left:0;bottom:0;width:110px;height:28px;background:#d6c4a6;transform-origin:bottom;transform:rotateX(-90deg)}
+  .table{left:120px;top:2px;width:40px;height:35px}
+  .table .top{inset:0;background:#c9a06b;transform:translateZ(45px)}
+  .table .side{left:0;bottom:0;width:40px;height:45px;background:#b48a56;transform-origin:bottom;transform:rotateX(-90deg)}
+  .lamp{left:128px;top:8px;width:24px;height:24px}
+  .lamp .shade{inset:0;border-radius:50%;background:repeating-conic-gradient(#f4e3c2 0 10deg,#ead3a8 10deg 20deg);transform:translateZ(73px);box-shadow:0 0 30px 10px rgba(255,210,130,.55)}
+  .door{position:absolute;left:170px;top:316px;width:60px;height:6px;background:#a98a66}
+  .switch{position:absolute;left:236px;top:282px;width:6px;height:10px;background:#fff;border:1px solid #bbb}
+  .desk{left:178px;top:130px;width:60px;height:120px;border:2px dashed rgba(47,122,109,.7);background:rgba(47,122,109,.10);border-radius:6px}
+  .desk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent);font-weight:700;writing-mode:vertical-rl;letter-spacing:.1em}
+  .pins{position:absolute;inset:0;pointer-events:none}
+  .pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--pin);color:#fff;font-weight:800;font-size:18px;
+       border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center}
+  .pin:hover,.pin.on{background:var(--accent)}
+  .empty .pin{display:none}
+  .stage .hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--sub)}
+  aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  aside h2{font-size:16px;margin:0 0 10px}
+  .item{border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+  .item:first-of-type{border-top:0}
+  .item.on b{color:var(--accent)}
+  .item small{display:block;color:var(--sub)}
+  .detail{margin-top:10px;padding:14px;border-radius:12px;background:#f7f2e8;font-size:14px;min-height:120px}
+  .detail .price{font-size:18px;font-weight:800}
+  .detail .est{font-size:11px;color:var(--sub)}
+  .cp{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:10px;background:#ccc;color:#fff;font-weight:700;text-decoration:none;pointer-events:none}
+  .cp.ready{background:#e44232;pointer-events:auto}
+  .plan{max-width:980px;margin:18px auto 0;padding:0 20px}
+  .plan table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}
+  .plan th,.plan td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+  .yt-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .yt-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;transition:opacity .15s}
+  .yt-btn.primary{background:#d92d20;color:#fff}
+  .yt-btn.sub{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .yt-btn:hover{opacity:.88}
+  .yt-section{max-width:980px;margin:20px auto 0;padding:0 20px}
+  .yt-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .yt-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .yt-card-head h2{margin:0;font-size:17px}
+  .yt-card-head small{color:var(--sub);font-size:12px}
+  .yt-embed{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#1a1714;border:1px solid var(--line)}
+  .yt-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  footer{max-width:980px;margin:22px auto 40px;padding:16px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <small>온유의 이사일기 · 시즌 1 · EP01</small>
+  <h1>온유방 3D 쇼룸 — 작은방 침실 (240×320cm)</h1>
+  <p>제주 37.5만 원 적벽돌 2층 구옥, 첫 번째 공간. 주황색 + 핀을 누르면 영상 속 물건의 이름·크기·가격이 나옵니다.</p>
+  <div class="yt-links">
+    <a class="yt-btn primary" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">▶ EP.01 유튜브 본편 보기</a>
+    <a class="yt-btn sub" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">온유의 이사일기 채널 (@onyu_moving_diary)</a>
+    <a class="yt-btn sub" href="https://youtube.com/shorts/MlBd7iUdKaA" target="_blank" rel="noopener">30초 쇼츠 보기</a>
+  </div>
+</header>
+
+<div class="bar">
+  <button id="bEmpty">이사 첫날 (빈 방)</button>
+  <button id="bDone" class="on">완성 침실</button>
+  <span style="width:12px"></span>
+  <button id="b3d" class="on">3D로 보기</button>
+  <button id="bTop">위에서 보기 (도면)</button>
+</div>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="scene" id="scene">
+      <div class="floor"></div>
+      <div class="wall back"><div class="win"></div><div class="curtain furn"></div></div>
+      <div class="wall left"></div>
+      <div class="door" title="방문"></div>
+      <div class="switch" title="형광등 스위치"></div>
+      <div class="box bed furn"><i class="side"></i><i class="top"></i><i class="duvet"></i><i class="pil"></i><i class="pil b"></i></div>
+      <div class="box table furn"><i class="side"></i><i class="top"></i></div>
+      <div class="box lamp furn"><i class="shade"></i></div>
+      <div class="box desk"><span>EP02 · 120cm 책상 자리</span></div>
+    </div>
+    <div class="pins" id="pins"></div>
+    <div class="hint">창문 = 정면 벽 · 침대 머리 = 창문 벽 · 협탁 = 침대 오른쪽 50cm 틈 · 방문 = 오른쪽 앞</div>
+  </div>
+
+  <aside>
+    <h2>오늘 채운 5가지</h2>
+    <div id="list"></div>
+    <div class="detail" id="detail">핀이나 목록을 눌러 보세요.</div>
+  </aside>
+</div>
+
+<section class="yt-section" id="youtube-ep01">
+  <div class="yt-card">
+    <div class="yt-card-head">
+      <div>
+        <h2>EP.01 본편 영상 다시 보기</h2>
+        <small>제주살이 현실 서울 회사에서 잘려 제주도 내려와 연세내고 살아봅니다. 온유의 이사일기 EP.01</small>
+      </div>
+      <a class="yt-btn primary" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+    </div>
+    <div class="yt-embed">
+      <iframe src="https://www.youtube.com/embed/3uL7TrylcbU?rel=0" title="온유의 이사일기 EP.01" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="yt-links">
+      <a class="yt-btn primary" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">▶ 유튜브 본편 바로가기 (youtu.be/3uL7TrylcbU)</a>
+      <a class="yt-btn sub" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">온유의 이사일기 채널 보러가기 ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="plan">
+  <table>
+    <tr><th>주차</th><th>공간</th><th>상태</th></tr>
+    <tr><td>EP01</td><td>작은방 침실 (벽지·커튼·침구·협탁·무드등)</td><td>이번 편</td></tr>
+    <tr><td>EP02</td><td>침실 반대편 120cm 빈 벽 → 우드 책상 & 홈카페 코너</td><td>다음 주 (반투명 자리)</td></tr>
+    <tr><td>EP03</td><td>2층 현관 → 전신거울 & 미니멀 행거</td><td>예정</td></tr>
+    <tr><td>EP04</td><td>거실 러그 & 1인 소파</td><td>예정</td></tr>
+  </table>
+</div>
+
+<footer>
+  <p><b>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+  <p>영상 속 인물 '온유'와 장면은 AI로 만든 가상 콘텐츠입니다. 쇼룸 배치는 영상과 같은 도면(C안)을 따릅니다. 가격은 2026년 12월 16일 쿠팡에서 확인한 값이며 쿠폰·행사로 바뀔 수 있습니다. 영상과 1:1로 맞는 상품을 아직 못 찾은 물건은 가격 없이 '비슷한 상품 찾는 중'으로 표시합니다.</p>
+</footer>
+
+<script>
+/* 상품 링크(url)는 쿠팡에서 실물을 1:1 확인한 상품만 채운다. 비어 있으면 버튼이 회색으로 막힌다. */
+const ITEMS = [
+  {n:0,name:"셀프 점착식 광폭 벽지",color:"웜 크림 화이트 (무광)",size:"폭 60cm × 길이 5m",price:"9,900원",ok:1,tip:"천장 모서리부터 수직으로 붙이고 헤라로 안→밖 공기 빼기",x:12,y:150,url:""},
+  {n:1,name:"아이보리 차르르 쉬폰 커튼",color:"웜 아이보리",size:"가로 240 × 세로 230cm",price:"61,260원 (2장)",ok:1,tip:"창틀 바로 위 슬림 화이트 봉에 걸기",x:120,y:0,url:""},
+  {n:2,name:"베이지 호텔 침구 세트",color:"웜 베이지 60수 코튼",size:"110×200cm (슈퍼싱글)",price:"73,000원 (이불+베개커버)",ok:1,tip:"헤드보드 없는 저상형 매트리스에 맞춤",x:56,y:120,url:""},
+  {n:3,name:"40cm 내추럴 원목 협탁",color:"라이트 오크 원목",size:"40×35×45cm",price:"비슷한 상품 찾는 중",tip:"침대 오른쪽 50cm 틈에 딱 맞음",x:140,y:30,url:""},
+  {n:4,name:"플리츠 단스탠드 무드등",color:"웜 베이지 주름 갓 + 원목 바디",size:"높이 28cm · 2700K · 코드 중간 스위치",price:"비슷한 상품 찾는 중",tip:"코드 중간 흰 스위치로 켜고 끔",x:140,y:16,z:75,url:""}
+];
+const stage=document.getElementById('stage'), scene=document.getElementById('scene'), pins=document.getElementById('pins');
+const list=document.getElementById('list'), detail=document.getElementById('detail');
+let cur=-1;
+ITEMS.forEach((it,i)=>{
+  const p=document.createElement('div'); p.className='pin'; p.textContent='+'; p.onclick=()=>pick(i); pins.appendChild(p); it.el=p;
+  const r=document.createElement('div'); r.className='item'; r.innerHTML=`<b>${i+1}. ${it.name}</b><small>${it.size} · ${it.price}</small>`; r.onclick=()=>pick(i); list.appendChild(r); it.row=r;
+});
+function pick(i){
+  cur=i; const it=ITEMS[i];
+  ITEMS.forEach((o,k)=>{o.el.classList.toggle('on',k===i);o.row.classList.toggle('on',k===i)});
+  detail.innerHTML=`<b>${it.name}</b><br>${it.color}<br>${it.size}<div class="price">${it.price} <span class="est">${it.ok?"12/16 쿠팡 확인가 · 바뀔 수 있음":""}</span></div><small>${it.tip}</small><br>`+
+    (it.url?`<a class="cp ready" href="${it.url}" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a>`:`<span class="cp">쿠팡에서 보기 (상품 확인 중)</span>`);
+}
+/* 3D 장면 속 좌표(cm) → 화면 좌표: 장면과 같은 변환을 DOMMatrix 로 계산 */
+function place(){
+  const sr=stage.getBoundingClientRect();
+  ITEMS.forEach(it=>{
+    const probe=document.createElement('div');
+    probe.style.cssText=`position:absolute;left:${it.x}px;top:${it.y}px;width:1px;height:1px;transform:translateZ(${it.z||40}px)`;
+    scene.appendChild(probe);
+    const r=probe.getBoundingClientRect(); probe.remove();
+    it.el.style.left=(r.left-sr.left)+'px'; it.el.style.top=(r.top-sr.top)+'px';
+  });
+}
+function setMode(empty){stage.classList.toggle('empty',empty);document.getElementById('bEmpty').classList.toggle('on',empty);document.getElementById('bDone').classList.toggle('on',!empty)}
+function setView(top){stage.classList.toggle('top',top);document.getElementById('bTop').classList.toggle('on',top);document.getElementById('b3d').classList.toggle('on',!top);setTimeout(place,850)}
+document.getElementById('bEmpty').onclick=()=>setMode(true);
+document.getElementById('bDone').onclick=()=>setMode(false);
+document.getElementById('b3d').onclick=()=>setView(false);
+document.getElementById('bTop').onclick=()=>setView(true);
+window.addEventListener('resize',place);
+setTimeout(place,50);
+</script>
+</body>
+</html>

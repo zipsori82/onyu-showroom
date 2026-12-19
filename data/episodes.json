@@ -1,0 +1,62 @@
+{
+ "channel": {
+  "name": "온유의 이사일기",
+  "en": "ONYU'S MOVING DIARY · JEJU",
+  "handle": "@onyu_moving_diary",
+  "url": "https://www.youtube.com/@onyu_moving_diary",
+  "tagline": "이 시대의 젊은 영혼들을 위한 브이로그"
+ },
+ "episodes": [
+  {
+   "id": "EP01",
+   "room": "rooms/ep01-bedroom.json",
+   "youtube": "3uL7TrylcbU",
+   "publishAt": "2026-12-19T18:00:00+09:00"
+  }
+ ],
+ "upcoming": [
+  {
+   "id": "EP02",
+   "slot": "bedroom",
+   "title": "침실 반대편 120cm 벽 — 우드 책상 & 홈카페 코너",
+   "note": "글쓰기·독서 자리",
+   "ghost": {
+    "x0": 1.85,
+    "x1": 2.35,
+    "z0": 1.2,
+    "z1": 2.4,
+    "h": 0.75,
+    "label": "EP.02 책상 자리"
+   }
+  },
+  {
+   "id": "EP03",
+   "slot": "entry",
+   "title": "2층 현관 — 전신거울 & 미니멀 행거",
+   "note": "들어오자마자 보이는 곳",
+   "ghost": {
+    "x0": 4.5,
+    "x1": 5.5,
+    "z0": 5.25,
+    "z1": 5.5,
+    "h": 1.6,
+    "label": "EP.03 전신거울·행거 자리"
+   }
+  },
+  {
+   "id": "EP04",
+   "slot": "living",
+   "title": "거실 — 러그 & 1인 소파",
+   "note": "시즌 1, 16평 집 1차 완성",
+   "ghost": {
+    "x0": 1.0,
+    "x1": 3.4,
+    "z0": 4.2,
+    "z1": 5.8,
+    "h": 0.02,
+    "label": "EP.04 러그·소파 자리"
+   }
+  }
+ ],
+ "_ghost설명": "ghost = 다음 편 물건이 놓일 자리(집 전체 좌표 m). 3D 집에 점선 상자로 미리 보여 준다."
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>온유네 집 걸어 보기 · 온유의 이사일기</title>
+<meta name="theme-color" content="#D8D5CD">
+<link rel="icon" href="img/icon64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/walk.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="온유네 2층 구옥 3D"></canvas>
+
+  <header class="top">
+    <a class="back" href="./" id="back" aria-label="홈으로">‹ 홈</a>
+    <div class="ttl"><small>ONYU'S MOVING DIARY · JEJU</small><b id="where">제주 골목</b></div>
+    <button id="snd" class="pill" aria-pressed="false">소리 끔</button>
+  </header>
+
+  <div class="views" role="group" aria-label="시점">
+    <button data-v="tp" class="on">온유 시점</button><button data-v="fp">1인칭</button>
+  </div>
+
+  <div class="dock" id="dock">
+    <div class="stage" id="stageBox">
+      <button id="prevSt" aria-label="이전 단계">‹</button>
+      <div class="stinfo"><small id="stEp">EP.01 · 작은방</small><b id="stName">이사 첫날</b><span id="stDesc"></span></div>
+      <button id="nextSt" aria-label="다음 단계">›</button>
+    </div>
+    <div class="acts">
+      <button id="goRoom" class="main">온유랑 방까지 걷기</button>
+      <a id="ytLink" class="ghost" target="_blank" rel="noopener">이 장면 영상으로 ↗</a>
+    </div>
+  </div>
+
+  <div id="joy" aria-hidden="true"><div class="knob"></div></div>
+  <div id="hint" class="hint"></div>
+
+  <div id="card" class="card" hidden role="dialog" aria-modal="false">
+    <button class="x" id="cardX" aria-label="닫기">×</button>
+    <small id="cardKind">영상 속 그 물건</small>
+    <h3 id="cardName"></h3>
+    <dl><dt>색</dt><dd id="cardColor"></dd><dt>크기</dt><dd id="cardSize"></dd><dt>가격</dt><dd id="cardPrice"></dd></dl>
+    <p id="cardTip"></p>
+    <a id="cardBuy" class="main" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a>
+    <p class="fine">이 글에는 쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있는 링크가 들어갈 수 있어요. 가격은 확인한 날 기준이에요.</p>
+  </div>
+
+  <div id="intro" class="intro">
+    <div class="box">
+      <small>ONYU'S MOVING DIARY · JEJU</small>
+      <h1>온유네 집에<br>걸어 들어가 볼까요?</h1>
+      <p>제주 16평 2층 구옥. 골목에서 바깥 계단을 올라 현관을 지나, 영상 속 그 작은방까지.</p>
+      <button id="startSound" class="main">소리와 함께 들어가기</button>
+      <button id="startMute" class="ghost">소리 없이 보기</button>
+      <p class="how" id="how"></p>
+    </div>
+  </div>
+  <div id="loading" class="loading">집을 짓는 중…</div>
+</div>
+<script type="module" src="js/walk/main.js?v=2"></script>
+</body>
+</html>
