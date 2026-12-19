@@ -71,11 +71,12 @@ foreach ($f in $toolFiles) {
   if (Test-Path $f) { Copy-Item $f "$repo\tools\" -Force }
 }
 
-# 6. Incremental Git commit & push
+# 6. Incremental Git commit & rebase-safe push
 & git -C $repo add -A
 $status = & git -C $repo status --porcelain
 if ($status) {
   & git -C $repo commit -m $Message
+  & git -C $repo pull --rebase origin main 2>&1
   & git -C $repo push origin main 2>&1
   Write-Host "GITHUB_SYNC_PUSHED_OK"
 } else {

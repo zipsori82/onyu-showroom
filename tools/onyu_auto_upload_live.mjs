@@ -6,6 +6,17 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const statePath = manifest.statePath;
 let state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : { episode: manifest.episode, channels: {} };
 
+// [영구 규칙 · 2026-12-19 회장님 확정]
+// 1) 모든 SNS 자동 업로드 링크는 반드시 해당 회차 '유튜브 본편 롱폼 URL'만 사용 (쇼츠 URL 금지)
+// 2) 공식 웹사이트(3D 쇼룸) 주소는 영구 고정: https://zipsori82.github.io/onyu-showroom/
+const OFFICIAL_SHOWROOM_URL = 'https://zipsori82.github.io/onyu-showroom/';
+const ytLongFormUrl = manifest.youtube?.url || '';
+if (!ytLongFormUrl || /\/shorts\//i.test(ytLongFormUrl)) {
+  throw new Error(`INVALID_YT_LONGFORM_URL: SNS 자동 업로드 링크는 반드시 유튜브 본편 롱폼 URL이어야 합니다 (현재값: ${ytLongFormUrl})`);
+}
+manifest.showroomUrl = OFFICIAL_SHOWROOM_URL;
+if (manifest.pinterest) manifest.pinterest.link = ytLongFormUrl;
+
 const profileId = manifest.eldoProfile || 'acct-c7907c';
 const task = await taskSpace(`onyu-live-${manifest.episode.toLowerCase()}`, { profile: profileId });
 await task.bringToFront();
