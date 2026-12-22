@@ -32,11 +32,15 @@
     - `face: 1` = 원본이 오른쪽을 봄 → 반대쪽은 좌우 뒤집음. 걷기 한 묶음 = 두 걸음(1.3m)
     - 그림자: 컴퓨터는 해를 마주 보는 보이지 않는 판이 진짜 그림자를 드리움, 휴대폰은 바닥에 눕힌 그림 세 겹
     - 옛 판(EP01 영상에서 오린 것)은 `tools/make_onyu_sprites.py`, 그 그림은 저장소 밖 D:/onyu-home-analysis/flow/backup_onyu_v2
+  - 바깥 실사 재질: `pbr.js`(벽돌·시멘트·현무암의 색·요철·거칠기, 벽마다 벽돌 줄 잇기, 마당 얼룩). 그림은 `img/tex/pbr/` — 컴퓨터용 `.bc.gz` 1024(합 5.4MB), 휴대폰용 `.etc.gz` 512(합 1.4MB). 기기에 맞는 쪽만 받음. 못 쓰는 기기·6초 안에 못 받으면 예전 재질. 주소 뒤 `?pbr=0` = 예전 재질로 보기
+    - 다시 만들기: 원본 1K jpg(색 `_diff`·요철 `_nor`(nor_gl)·`_arm`)를 한 폴더에 두고 `python -I -B tools/make_pbr_textures.py <폴더>`(압축은 `tools/gpu_blocks.py`)
+    - 돌담(`stones.js`)은 5m 토막으로 나눠 가까운 토막만 자세한 돌로 그림
 - `tools/` 영상에서 벽지·바닥·벽돌 사진 무늬와 온유 걷는 그림을 뽑는 파이썬 (원본 영상은 D 드라이브에서 읽기만 함)
 
 ## 쓴 것
 
 - Three.js r170 (`vendor/three.module.min.js`, MIT)
+- 집 바깥 실사 재질 3가지 = **Poly Haven, CC0**(상업 이용 가능·출처 표시 의무 없음, https://polyhaven.com/license, 2026-12-23 받음, 가입 없이 무료). 벽돌 `red_brick`(Rob Tuytel) · 시멘트 `concrete_floor_02`(Rob Tuytel) · 돌담 `rock_boulder_dry`(Dimitrios Savva, Rico Cilliers). 시멘트는 밝게, 바위는 현무암 회흑색으로 바꾸고 숨구멍을 더 찍음
 - 온유 모습과 집 사진 무늬: EP01 원본 영상에서 뽑음(AI로 만든 영상)
 - 배경 음악: Ollie Joseph「Pure Intentions (Alternative version)」, Sajan Nauriyal「Peace」(회장님이 받아 둔 파일). **밖에 공개하기 전에 이 곡들을 웹사이트에 써도 되는 이용 허락인지 확인이 필요합니다.**
 

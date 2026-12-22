@@ -1,6 +1,7 @@
 // 집 뼈대 — 1층 벽돌 덩어리, 2층 벽(창문·문 구멍), 바닥·천장, 문, 방 이름표
 import * as THREE from '../../vendor/three.module.min.js';
 import * as TX from './textures.js';
+import { pbr, worldUV } from './pbr.js';
 
 const M = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.9, metalness: 0 }, o));
 export function texMat(fn, w, h, tile, extra = {}) {
@@ -19,10 +20,11 @@ export function buildHouse(scene, world, H, unlocked) {
   const walls = []; // 카메라 막힘 검사용
 
   // 1층: 벽돌 덩어리(아래층은 다른 집이라 들어가지 않음)
-  const brickSide = (w) => texMat(TX.brick, w, fy, [0.8, 0.5]);
+  const real = pbr('brick'), con = pbr('concrete');   // 실사 벽돌·시멘트(없으면 예전 그림)
+  const brickSide = (w) => real || texMat(TX.brick, w, fy, [0.8, 0.5]);
   const first = new THREE.Mesh(new THREE.BoxGeometry(W + 0.2, fy, D + 0.2),
     [brickSide(D), brickSide(D), M({ color: 0x9a948a }), M({ color: 0x9a948a }), brickSide(W), brickSide(W)]);
-  first.position.set(f.x0 + W / 2, fy / 2, f.z0 + D / 2); first.receiveShadow = true; g.add(first);
+  first.position.set(f.x0 + W / 2, fy / 2, f.z0 + D / 2); first.receiveShadow = true; g.add(real ? worldUV(first, 'brick') : first);
   walls.push(first);
   world.add(f.x0 - 0.1, f.x1 + 0.1, f.z0 - 0.1, f.z1 + 0.1, -1, fy - 0.1, 'first');
   // 1층 앞 창문·철문·우편함(영상 0-3, 1-7)
@@ -31,7 +33,7 @@ export function buildHouse(scene, world, H, unlocked) {
   [[1.2, 1.5], [3.0, 1.5]].forEach(([x, y]) => { const w = box(1.2, 1.0, 0.05, glass1); w.position.set(x, y, f.z1 + 0.11); g.add(w); });
   const iron = box(0.9, 2.0, 0.06, dark); iron.position.set(4.7, 1.0, f.z1 + 0.12); g.add(iron);
   for (let i = 0; i < 3; i++) { const mb = box(0.22, 0.16, 0.12, M({ color: 0x8c8c86, metalness: 0.5, roughness: 0.4 })); mb.position.set(3.95 + i * 0.25, 1.35, f.z1 + 0.16); g.add(mb); }
-  const canopy = box(1.6, 0.12, 0.9, texMat(TX.concrete, 1.6, 0.9, [1, 1])); canopy.position.set(4.6, 2.35, f.z1 + 0.5); g.add(canopy);
+  const canopy = box(1.6, 0.12, 0.9, con || texMat(TX.concrete, 1.6, 0.9, [1, 1])); canopy.position.set(4.6, 2.35, f.z1 + 0.5); g.add(con ? worldUV(canopy, 'concrete') : canopy);
 
   // 2층 바닥·천장
   const floor2 = new THREE.Mesh(new THREE.PlaneGeometry(W, D), texMat(TX.vinylFloor, W, D, [1.2, 1.2]));
@@ -41,7 +43,7 @@ export function buildHouse(scene, world, H, unlocked) {
   // 거실·복도 천장등 — 빛이 없으면 벽이 땅빛(갈색)만 받아 진갈색으로 보임. 밤에는 main.js 가 낮춤
   const hall = new THREE.PointLight(0xfff1e0, 1.5, 4.4, 1.4); hall.position.set(f.x0 + 2.2, fy + wh - 0.35, f.z0 + 5.0); g.add(hall);
   // 지붕(콘크리트 평지붕 + 난간벽)
-  const roof = box(W + 0.4, 0.25, D + 0.4, texMat(TX.concrete, W, D, [2, 2])); roof.position.set(f.x0 + W / 2, fy + wh + 0.14, f.z0 + D / 2); g.add(roof);
+  const roof = box(W + 0.4, 0.25, D + 0.4, con || texMat(TX.concrete, W, D, [2, 2])); roof.position.set(f.x0 + W / 2, fy + wh + 0.14, f.z0 + D / 2); g.add(con ? worldUV(roof, 'concrete') : roof);
   const band = box(W + 0.44, 0.14, D + 0.44, M({ color: 0xcfc9bd })); band.position.set(f.x0 + W / 2, fy - 0.08, f.z0 + D / 2); g.add(band);
 
   // 2층 벽 (구멍 = 창문·문)
@@ -59,7 +61,7 @@ export function buildHouse(scene, world, H, unlocked) {
       let mat = texMat(TX.oldWall, L, Hh, [1.3, 1.05]);
       if (wd.ext) {
         const plaster = mat;
-        const br = texMat(TX.brick, L, Hh, [0.8, 0.5]);
+        const br = real || texMat(TX.brick, L, Hh, [0.8, 0.5]);
         mat = horiz ? [plaster, plaster, plaster, plaster, wd.z1 === 0 ? plaster : br, wd.z1 === 0 ? br : plaster]
           : [wd.x1 === 0 ? plaster : br, wd.x1 === 0 ? br : plaster, plaster, plaster, plaster, plaster];
       }
@@ -67,6 +69,12 @@ export function buildHouse(scene, world, H, unlocked) {
       m.castShadow = m.receiveShadow = true;
       const c = (a + b) / 2, yc = fy + (y0 + y1) / 2;
       if (horiz) m.position.set(c, yc, wd.z1); else m.position.set(wd.x1, yc, c);
+      if (wd.ext && real) {   // 바깥 면과 집 모서리 끝면만 벽돌(안쪽 옛 벽지는 그대로)
+        const fs = [horiz ? (wd.z1 === 0 ? 5 : 4) : (wd.x1 === 0 ? 1 : 0)];
+        if (a === start) fs.push(horiz ? 1 : 5);
+        if (b === start + len) fs.push(horiz ? 0 : 4);
+        fs.forEach(i => { mat[i] = real; }); worldUV(m, 'brick', fs);
+      }
       g.add(m); walls.push(m);
       if (y0 === 0 || y1 - y0 > 0.5) { // 걷는 높이를 막는 조각만 부딪힘
         if (horiz) world.add(a, b, wd.z1 - t / 2, wd.z1 + t / 2, fy, fy + wh, 'wall');

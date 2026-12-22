@@ -5,6 +5,7 @@ import { texMat, box } from './house.js';
 import { buildNature } from './nature.js';
 import { stoneWalls } from './stones.js';
 import { asphaltTex } from './nature-tex.js';
+import { pbr, worldUV, yardMesh } from './pbr.js';
 
 const M = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.9 }, o));
 
@@ -16,8 +17,12 @@ export function buildExterior(scene, world, H, mobile) {
   // 둥근 땅(네모 땅은 먼 숲 띠 밖으로 모서리가 칼처럼 잘려 보였음) — 숲 띠보다 넓게
   const ground = new THREE.Mesh(new THREE.CircleGeometry(64, 72), texMat(TX.grass, 128, 128, [3, 3], { color: 0xc4cca4 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(8, -0.01, 4.6); ground.receiveShadow = true; g.add(ground);
-  const yard = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), texMat(TX.concrete, 14, 7, [2, 2]));
-  yard.rotation.x = -Math.PI / 2; yard.position.set(5.5, 0.005, 10.3); yard.receiveShadow = true; g.add(yard);
+  const real = pbr('concrete'), f = H.footprint, wuv = (m) => real ? worldUV(m, 'concrete') : m;   // 실사 시멘트(없으면 예전 그림)
+  if (real) g.add(yardMesh(-1.5, 12.5, 6.8, 13.8, [[f.x0, f.x1, f.z0, f.z1], [H.stair.x0, H.stair.x1, H.stair.z0, H.stair.z1], [-3, 10.6, 13.7, 14.1]]));
+  else {
+    const yard = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), texMat(TX.concrete, 14, 7, [2, 2]));
+    yard.rotation.x = -Math.PI / 2; yard.position.set(5.5, 0.005, 10.3); yard.receiveShadow = true; g.add(yard);
+  }
   const at = asphaltTex(); at.repeat.set(16, 1);
   const street = new THREE.Mesh(new THREE.PlaneGeometry(80, 4), M({ map: at, roughness: 0.95 }));
   street.rotation.x = -Math.PI / 2; street.position.set(5, 0.004, 15.6); street.receiveShadow = true; g.add(street);
@@ -28,20 +33,20 @@ export function buildExterior(scene, world, H, mobile) {
   wallSeg(-3, 10.6, 13.9); wallSeg(13.4, 18, 13.9);
   const sideSeg = (x, z0, z1) => { segs.push([x, z0, x, z1, 1.1]); world.add(x - 0.2, x + 0.2, z0, z1, -1, 1.2, 'fence'); };
   sideSeg(-3, -6, 13.9); sideSeg(18, -6, 13.9);
-  stoneWalls(g, segs, mobile);
+  g.userData.lod = stoneWalls(g, segs, mobile);
   world.add(-6, 22, -8.6, -8.2, -1, 9, 'edge'); world.add(-6, 22, 17.4, 17.8, -1, 9, 'edge');
   world.add(-6.4, -6, -8.6, 17.8, -1, 9, 'edge'); world.add(22, 22.4, -8.6, 17.8, -1, 9, 'edge');
 
   // 외부 계단: 한 줄 곧은 콘크리트 계단 + 양쪽 철제 난간 (영상 1-8)
   const s = H.stair, l = H.landing, steps = 16, run = (s.x1 - s.x0) / steps, rise = fy / steps;
-  const cmat = texMat(TX.concrete, 1, 1, [0.8, 0.8]);
+  const cmat = real || texMat(TX.concrete, 1, 1, [0.8, 0.8]);
   for (let i = 0; i < steps; i++) {
     const top = fy - i * rise; // 위에서부터
     const st = box(run + 0.01, top, s.z1 - s.z0, cmat);
-    st.position.set(s.x0 + run * (i + 0.5), top / 2, (s.z0 + s.z1) / 2); g.add(st);
+    st.position.set(s.x0 + run * (i + 0.5), top / 2, (s.z0 + s.z1) / 2); g.add(wuv(st));
   }
-  const land = box(l.x1 - l.x0, 0.2, l.z1 - l.z0, cmat); land.position.set((l.x0 + l.x1) / 2, fy - 0.1, (l.z0 + l.z1) / 2); g.add(land);
-  const post = box(0.25, fy - 0.2, 0.25, cmat); post.position.set(l.x0 + 0.15, (fy - 0.2) / 2, l.z1 - 0.15); g.add(post);
+  const land = box(l.x1 - l.x0, 0.2, l.z1 - l.z0, cmat); land.position.set((l.x0 + l.x1) / 2, fy - 0.1, (l.z0 + l.z1) / 2); g.add(wuv(land));
+  const post = box(0.25, fy - 0.2, 0.25, cmat); post.position.set(l.x0 + 0.15, (fy - 0.2) / 2, l.z1 - 0.15); g.add(wuv(post));
   // 계단 밑은 계단 높이 계산(groundAt)이 막으므로 따로 상자를 두지 않는다(두면 첫 칸에서 걸림)
 
   // 난간(진회색 쇠)

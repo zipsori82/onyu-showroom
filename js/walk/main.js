@@ -15,6 +15,7 @@ import { makeUI, pinSprite } from './ui.js';
 import { setupSky } from './sky.js';
 import { setupPick, updatePins } from './pick.js';
 import { setupSkyFx } from './skyfx.js';
+import { loadPbr } from './pbr.js';
 
 const Q = new URLSearchParams(location.search);
 const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
@@ -40,7 +41,7 @@ const ctl = new Controls(canvas, document.getElementById('joy'));
 
 async function boot() {
   [H, EP] = await Promise.all(['data/house.json', 'data/episodes.json'].map(u => fetch(u).then(r => r.json())));
-  await TX.loadPhotos();
+  await Promise.all([TX.loadPhotos(), loadPbr(renderer, mobile)]);
   const world = new World(H); tour.nav = H.nav;
   const eps = await Promise.all(EP.episodes.map(async e => ({ ...e, data: await fetch('data/' + e.room).then(r => r.json()) })));
   const bySlot = Object.fromEntries(eps.map(e => [e.data.slot, e]));
@@ -64,7 +65,7 @@ async function boot() {
     r.pins.forEach((pn, i) => { const s = pinSprite(pn.product + 1); s.position.copy(pn.pos); s.userData = { pin: pn, room: r }; scene.add(s); pins.push(s); });
     r.setStage(e === ep && Q.has('stage') ? +Q.get('stage') : r.room.stages.length - 2); // 기본 = 소품 다 채운 낮
   }
-  world.house = H; ctx.world = world; window.__dbg = { p, tour, world, ctl, onyu, sound, camera, pins };
+  world.house = H; ctx.world = world; window.__dbg = { p, tour, world, ctl, onyu, sound, camera, pins, renderer };
   await onyu.load();
   const at = Q.get('at') === 'room' && room ? room.slot.view : H.start;
   p.x = at.x; p.z = at.z; p.y = at === H.start ? 0 : H.floorY; ctl.yaw = yawFromDeg(at.yaw); onyu.heading = ctl.yaw + Math.PI;
@@ -137,7 +138,7 @@ function loop(now) {
   const inRoom = room && slot === room.room.slot;
   sound.mix({ outdoor: inside ? 0.18 : 1, room: inside ? 1 : 0, wind: inRoom ? (room.hasCurtain() ? 0.8 : 0.35) : 0 });
   if (room) room.tick(now / 1000, inRoom ? 1 : 0.3);
-  if (ctx.ext) ctx.ext.userData.tick(now / 1000);
+  if (ctx.ext) { ctx.ext.userData.tick(now / 1000); ctx.ext.userData.lod(camera.position); }
   const night = room && room.state.night;
   setNight(night, inside); if (setNight.tick) setNight.tick(now / 1000); if (ctx.hall) ctx.hall.intensity = night ? 0.3 : 1.5;
   windowViews.forEach(m => { m.visible = inside; m.material.color.set(night ? 0x1e2430 : 0xffffff); });
