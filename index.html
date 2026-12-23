@@ -21,14 +21,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://zipsori82.github.io/onyu-showroom/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/diary.css">
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="./"><img src="img/avatar.jpg" alt=""><span><b>온유의 이사일기</b><small>ONYU'S MOVING DIARY · JEJU</small></span></a>
   <nav class="chips" aria-label="바로가기">
-    <a href="#rooms">방 <em id="cRooms">1</em></a><a href="#story">이야기</a><a href="#things">물건 <em id="cThings">5</em></a>
+    <a href="#episodes">영상 <em id="cFilms">1</em></a><a href="#story">이야기</a><a href="#diary">일기장</a><a href="#rooms">방 <em id="cRooms">1</em></a>
   </nav>
   <a class="yt" id="ytChannel" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">유튜브</a>
 </header>
@@ -39,9 +40,35 @@
     <small>ONYU'S MOVING DIARY · JEJU</small>
     <h1>서울을 떠나<br>제주 2층 구옥에서<br>방을 하나씩 채워요</h1>
     <p id="tagline">이 시대의 젊은 영혼들을 위한 브이로그</p>
-    <div class="herobtn"><a class="btn dark" href="walk.html?go=1">온유랑 집에 들어가 보기</a><a class="btn" href="#story">첫 영상 이야기</a></div>
+    <div class="herobtn"><a class="btn dark" href="walk.html?go=1">온유랑 집에 들어가 보기</a><a class="btn" href="#episodes">영상 차례대로 보기</a></div>
   </div>
 </section>
+
+<section class="block films" id="episodes">
+  <span id="youtube-ep01"></span>
+  <div class="film">
+    <div class="ytembed" id="filmScreen"></div>
+    <div class="filmtext"><small id="filmEp"></small><h2 id="filmTitle"></h2><p id="filmNote"></p><div class="watch" id="filmLinks"></div></div>
+  </div>
+  <div class="order"><h3>1편부터 차례대로</h3><a id="playlist" target="_blank" rel="noopener">유튜브에서 이어 보기 ↗</a></div>
+  <div class="filmlist" id="filmList"></div>
+</section>
+
+<section class="block" id="story">
+  <div class="head"><small id="storyEp"></small><h2>이 편의 이야기</h2><p>장면을 누르면 영상의 그 순간으로 가요.</p></div>
+  <ol class="timeline" id="timeline"></ol>
+  <button class="btn more" id="moreScenes" hidden>장면 더 보기</button>
+</section>
+
+<section class="block" id="diary">
+  <div class="head"><h2>온유의 일기장</h2><p>영상에 다 담지 못한 날은 여기에 적어 뒀어요.</p></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+<dialog id="diaryBox" aria-label="온유의 일기장">
+  <div class="bk-top"><span class="bk-title"></span><button class="bk-close">닫기</button></div>
+  <div class="bk-stage"></div>
+  <div class="bk-bar"><button class="bk-prev">이전 장</button><span class="bk-count" aria-live="polite"></span><button class="bk-next">다음 장</button></div>
+</dialog>
 
 <main class="work" id="rooms">
   <aside class="list">
@@ -50,7 +77,7 @@
     </div>
     <div id="roomCards" class="cards"></div>
     <div id="nextCards" class="cards" hidden></div>
-    <p class="howadd">영상이 하나 올라갈 때마다 이 집에 방이 하나씩 늘어나요.</p>
+    <p class="howadd">온유가 새 방을 꾸미면 이 집에 방이 하나씩 늘어나요.</p>
     <a class="btn" href="showroom.html">EP.01 방 도면 쇼룸 (위에서 보기)</a>
   </aside>
   <section class="stage">
@@ -66,18 +93,6 @@
   </section>
 </main>
 
-<section class="block" id="story">
-  <div class="head"><small>EP.01 · STORY</small><h2 id="epTitle">제주살이 현실</h2><p id="epMeta"></p></div>
-  <ol class="timeline" id="timeline"></ol>
-  <div class="watch"><a class="btn dark" id="watchBtn" target="_blank" rel="noopener">유튜브에서 보기</a><span id="watchNote"></span></div>
-</section>
-
-<section class="block" id="youtube-ep01">
-  <div class="head"><small>EP.01 · VIDEO</small><h2>EP.01 본편 영상 다시 보기</h2><p>제주살이 현실 — 서울 회사를 나와 제주도에 내려와 연세 내고 살아 봅니다.</p></div>
-  <div class="ytembed"><iframe src="https://www.youtube.com/embed/3uL7TrylcbU?rel=0" title="온유의 이사일기 EP.01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-  <div class="watch"><a class="btn dark" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">유튜브에서 열기 ↗</a><a class="btn" href="https://youtube.com/shorts/MlBd7iUdKaA" target="_blank" rel="noopener">30초 쇼츠 보기</a><a class="btn" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">채널 보러 가기 ↗</a></div>
-</section>
-
 <section class="block two">
   <div class="about reveal">
     <small>WHO</small><h2>온유</h2>
@@ -89,13 +104,7 @@
   </div>
 </section>
 
-<section class="block" id="things">
-  <div class="head"><small>EP.01 · THINGS</small><h2>영상 속 그 물건</h2><p>3D 방 안의 주황 점을 눌러도 같은 물건이 나와요.</p></div>
-  <div class="things" id="thingList"></div>
-  <p class="fine">이 페이지에는 쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있는 링크가 들어갈 수 있어요. 가격은 확인한 날 기준이라 지금과 다를 수 있어요. 영상과 3D 방은 AI로 만든 장면이 들어 있어요.</p>
-</section>
-
-<footer class="foot"><b>온유의 이사일기</b><small>ONYU'S MOVING DIARY · JEJU</small><a href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">@onyu_moving_diary</a></footer>
+<footer class="foot"><b>온유의 이사일기</b><small>ONYU'S MOVING DIARY · JEJU</small><a href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">@onyu_moving_diary</a><p class="fine">영상과 3D 방은 AI로 만든 장면이 들어 있어요.</p></footer>
 <script type="module" src="js/home/home.js"></script>
 </body>
 </html>

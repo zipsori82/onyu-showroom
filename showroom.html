@@ -52,13 +52,14 @@
   .lamp .shade{inset:0;border-radius:50%;background:repeating-conic-gradient(#f4e3c2 0 10deg,#ead3a8 10deg 20deg);transform:translateZ(73px);box-shadow:0 0 30px 10px rgba(255,210,130,.55)}
   .door{position:absolute;left:170px;top:316px;width:60px;height:6px;background:#a98a66}
   .switch{position:absolute;left:236px;top:282px;width:6px;height:10px;background:#fff;border:1px solid #bbb}
-  .desk{left:178px;top:130px;width:60px;height:120px;border:2px dashed rgba(47,122,109,.7);background:rgba(47,122,109,.10);border-radius:6px}
-  .desk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent);font-weight:700;writing-mode:vertical-rl;letter-spacing:.1em}
   .pins{position:absolute;inset:0;pointer-events:none}
   .pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--pin);color:#fff;font-weight:800;font-size:18px;
        border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center}
   .pin:hover,.pin.on{background:var(--accent)}
   .empty .pin{display:none}
+  /* 물건 소개는 data/episodes.json 의 showProducts 가 true 일 때만 보인다 */
+  body:not(.shop-on) .shop,body:not(.shop-on) .pins{display:none}
+  body:not(.shop-on) .stage-wrap{grid-template-columns:1fr}
   .stage .hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--sub)}
   aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
   aside h2{font-size:16px;margin:0 0 10px}
@@ -94,7 +95,7 @@
 <header>
   <small>온유의 이사일기 · 시즌 1 · EP01</small>
   <h1>온유방 3D 쇼룸 — 작은방 침실 (240×320cm)</h1>
-  <p>제주 37.5만 원 적벽돌 2층 구옥, 첫 번째 공간. 주황색 + 핀을 누르면 영상 속 물건의 이름·크기·가격이 나옵니다.</p>
+  <p>제주 37.5만 원 적벽돌 2층 구옥, 첫 번째 공간.<span class="shop"> 주황색 + 핀을 누르면 영상 속 물건의 이름·크기·가격이 나옵니다.</span></p>
   <div class="yt-links">
     <a class="yt-btn primary" href="https://youtu.be/3uL7TrylcbU" target="_blank" rel="noopener">▶ EP.01 유튜브 본편 보기</a>
     <a class="yt-btn sub" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">온유의 이사일기 채널 (@onyu_moving_diary)</a>
@@ -121,13 +122,12 @@
       <div class="box bed furn"><i class="side"></i><i class="top"></i><i class="duvet"></i><i class="pil"></i><i class="pil b"></i></div>
       <div class="box table furn"><i class="side"></i><i class="top"></i></div>
       <div class="box lamp furn"><i class="shade"></i></div>
-      <div class="box desk"><span>EP02 · 120cm 책상 자리</span></div>
     </div>
     <div class="pins" id="pins"></div>
     <div class="hint">창문 = 정면 벽 · 침대 머리 = 창문 벽 · 협탁 = 침대 오른쪽 50cm 틈 · 방문 = 오른쪽 앞</div>
   </div>
 
-  <aside>
+  <aside class="shop">
     <h2>오늘 채운 5가지</h2>
     <div id="list"></div>
     <div class="detail" id="detail">핀이나 목록을 눌러 보세요.</div>
@@ -156,16 +156,16 @@
 <div class="plan">
   <table>
     <tr><th>주차</th><th>공간</th><th>상태</th></tr>
-    <tr><td>EP01</td><td>작은방 침실 (벽지·커튼·침구·협탁·무드등)</td><td>이번 편</td></tr>
-    <tr><td>EP02</td><td>침실 반대편 120cm 빈 벽 → 우드 책상 & 홈카페 코너</td><td>다음 주 (반투명 자리)</td></tr>
+    <tr><td>EP01</td><td>작은방 침실 (벽지·커튼·침구·협탁·무드등)</td><td>공개</td></tr>
+    <tr><td>EP02</td><td>집 밖 이야기 (방은 그대로)</td><td>12월 26일 공개</td></tr>
     <tr><td>EP03</td><td>2층 현관 → 전신거울 & 미니멀 행거</td><td>예정</td></tr>
     <tr><td>EP04</td><td>거실 러그 & 1인 소파</td><td>예정</td></tr>
   </table>
 </div>
 
 <footer>
-  <p><b>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
-  <p>영상 속 인물 '온유'와 장면은 AI로 만든 가상 콘텐츠입니다. 쇼룸 배치는 영상과 같은 도면(C안)을 따릅니다. 가격은 2026년 12월 16일 쿠팡에서 확인한 값이며 쿠폰·행사로 바뀔 수 있습니다. 영상과 1:1로 맞는 상품을 아직 못 찾은 물건은 가격 없이 '비슷한 상품 찾는 중'으로 표시합니다.</p>
+  <p class="shop"><b>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+  <p>영상 속 인물 '온유'와 장면은 AI로 만든 가상 콘텐츠입니다. 쇼룸 배치는 영상과 같은 도면(C안)을 따릅니다.<span class="shop"> 가격은 2026년 12월 16일 쿠팡에서 확인한 값이며 쿠폰·행사로 바뀔 수 있습니다. 영상과 1:1로 맞는 상품을 아직 못 찾은 물건은 가격 없이 '비슷한 상품 찾는 중'으로 표시합니다.</span></p>
 </footer>
 
 <script>
@@ -209,6 +209,7 @@ document.getElementById('b3d').onclick=()=>setView(false);
 document.getElementById('bTop').onclick=()=>setView(true);
 window.addEventListener('resize',place);
 setTimeout(place,50);
+fetch('data/episodes.json').then(r=>r.json()).then(E=>{if(E.showProducts){document.body.classList.add('shop-on');place();}}).catch(()=>{});
 </script>
 </body>
 </html>

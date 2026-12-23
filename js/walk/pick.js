@@ -1,11 +1,12 @@
 // 누르기: 핀·소품 → 상품 카드, 온유 → 입은 옷 카드, 벽 스위치 → 형광등, 무드등 → 불 켜고 끄기 + 상품 카드
+// 물건 카드는 data/episodes.json 의 showProducts 가 true 일 때만 나온다(불 켜고 끄기는 늘 됨)
 // 상품 카드의 '쿠팡에서 보기'는 자료(data/rooms/*.json products[].url)에 주소가 들어오면 저절로 열린다
 import * as THREE from '../../vendor/three.module.min.js';
 
 export function setupPick({ ctl, canvas, camera, pins, rooms, onyu, ui, sound, getRoom, isStarted }) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const card = (rr, idx, kind) => {
-    const pr = rr && rr.room.products[idx]; if (!pr) { ui.hideCard(); return; }
+    const pr = ui.shop && rr && rr.room.products[idx]; if (!pr) { ui.hideCard(); return; }
     ui.showCard(pr, kind); sound.play('switch', { vol: 0.35, rate: 1.4 });
   };
   const within = (o, top) => { for (; o; o = o.parent) if (o === top) return true; return false; };

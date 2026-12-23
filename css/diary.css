@@ -1,0 +1,87 @@
+/* 온유의 일기장 — 덮인 책(선반)과 펼친 책(가운데 창). 종이·천 재질 = img/diary */
+.shelf{display:flex;flex-wrap:wrap;gap:34px 54px;padding:14px 10px 6px}
+.vol{border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;width:190px}
+.vol:focus-visible{outline:3px solid var(--sage);outline-offset:10px;border-radius:6px}
+.vol3d{position:relative;display:block;width:176px;height:246px;transform-style:preserve-3d;transform:perspective(1100px) rotateX(7deg) rotateY(-27deg);transition:transform .5s cubic-bezier(.2,.7,.2,1);margin-left:4px}
+.vol3d>span{position:absolute;inset:0;border-radius:2px 7px 7px 2px}
+.vol-back,.vol-front,.pg.cover{background:var(--c) url(../img/diary/linen.jpg);background-blend-mode:soft-light}
+.vol-back{transform:translateZ(-22px);box-shadow:-14px 20px 30px 4px rgba(38,35,31,.42)}
+.vol3d>.vol-paper{inset:4px 4px 4px 0;width:22px;left:auto;right:-7px;border-radius:0;background:repeating-linear-gradient(90deg,#efe9da 0 1.4px,#cfc7b4 1.4px 2.2px);transform-origin:right center;transform:rotateY(-90deg)}
+.vol-front{transform-origin:left center;transition:transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:inset 9px 0 8px -7px rgba(0,0,0,.45),inset 13px 0 1px -12px rgba(255,255,255,.35)}
+.vol:not(.shut):hover .vol3d,.vol:not(.shut):focus-visible .vol3d{transform:perspective(1100px) rotateX(5deg) rotateY(-19deg) translateY(-5px)}
+.vol:not(.shut):hover .vol-front{transform:rotateY(-13deg)}
+.vol.shut{cursor:default}
+.vol.shut .vol3d::after{content:'';position:absolute;left:0;right:0;top:62%;height:15px;background:linear-gradient(#e9e2d0,#cfc5ad);box-shadow:0 2px 4px rgba(0,0,0,.3);transform:translateZ(1px)}
+.vol-name{display:block;margin-top:24px}
+.vol-name b{display:block;font-family:var(--serif);font-size:18px}
+.vol-name small{color:var(--sub);font-size:13px}
+.label{position:absolute;left:17%;right:17%;top:17%;padding:9% 4% 8%;background:#f1ecdf url(../img/diary/paper.jpg);text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35);font-family:'Nanum Pen Script',cursive;color:#2c3444;line-height:1.15}
+.label small,.label b,.label span{display:block;font-weight:400}
+.label small{font-size:16px;opacity:.75}.label b{font-size:27px}.label span{font-size:19px;margin-top:5px}
+
+html.reading{overflow:hidden}
+html.reading .screen iframe,html.reading .ytembed iframe{display:none}
+
+/* 가운데 창: 무드등만 켠 밤 책상 */
+#diaryBox{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;color:#f3ead8;background:radial-gradient(90vmax 70vmax at 78% 8%,#8a6a47 0,#4d3a2a 42%,#2a211b 100%)}
+#diaryBox[open]{display:grid;grid-template-rows:auto 1fr auto}
+.bk-top,.bk-bar{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.bk-title{font-family:var(--serif);font-size:18px;font-weight:700}
+.bk-close{margin-left:auto}
+#diaryBox button{height:46px;min-width:46px;padding:0 18px;border-radius:23px;border:1px solid rgba(243,234,216,.35);background:rgba(20,15,11,.35);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+#diaryBox button:disabled{opacity:.3;cursor:default}
+#diaryBox button:focus-visible{outline:2px solid #f3ead8;outline-offset:2px}
+.bk-bar{justify-content:center;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.bk-count{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+.bk-stage{position:relative;display:grid;place-items:center;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden;min-height:0}
+.bk{--w:320px;--h:calc(var(--w)*1.4);position:relative;width:calc(var(--w)*2);height:var(--h);perspective:calc(var(--w)*5.2);perspective-origin:50% 30%}
+.bk.single{width:var(--w)}
+.bk-left,.bk-right,.bk-leaf{position:absolute;top:0;width:var(--w);height:100%}
+.bk-left{left:0}.bk-right,.bk-leaf{left:var(--w)}
+.bk.single .bk-left{display:none}.bk.single .bk-right,.bk.single .bk-leaf{left:0}
+.bk-leaf{transform-style:preserve-3d;pointer-events:none}
+/* 표지 판과 쌓인 종이 두께 */
+.bk-right::before,.bk-left::before{content:'';position:absolute;inset:-7px -9px -9px 0;border-radius:2px 8px 8px 2px;background:var(--c) url(../img/diary/linen.jpg);background-blend-mode:soft-light;box-shadow:0 26px 50px 6px rgba(0,0,0,.5)}
+.bk-left::before{inset:-7px 0 -9px -9px;border-radius:8px 2px 2px 8px}
+.bk.closed .bk-left::before{display:none}
+.bk-right .pg{box-shadow:1px 1px 0 #e6dfcd,2px 2px 0 #bdb49e,3px 3px 0 #e6dfcd,4px 4px 0 #bdb49e,5px 5px 0 #e2dac6}
+.bk-left .pg{box-shadow:-1px 1px 0 #e6dfcd,-2px 2px 0 #bdb49e,-3px 3px 0 #e6dfcd,-4px 4px 0 #bdb49e,-5px 5px 0 #e2dac6}
+.bk.closed .bk-right .cover{box-shadow:none}
+.bk-cast{position:absolute;top:0;left:var(--w);width:var(--w);height:100%;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(30,20,10,.55),rgba(30,20,10,.12) 45%,transparent 85%)}
+.bk.single .bk-cast{left:0}
+.strip{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:left center;will-change:transform}
+.bk-leaf>.strip{left:0!important}
+.face{position:absolute;inset:0 auto 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.b{transform:rotateY(180deg)}
+/* 음영은 투명도만 바꿔 다시 그리는 일을 없앤다 */
+.face>i{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,#1d120a,rgba(29,18,10,0))}
+.face>i.r{background:linear-gradient(270deg,#1d120a,rgba(29,18,10,0))}
+
+/* 종이 한 쪽 */
+.pg{position:relative;width:var(--w);height:var(--h);overflow:hidden;--ln:calc(var(--h)/16);background:#f4eedf url(../img/diary/paper.jpg);color:#28304a;font-family:'Nanum Pen Script',cursive;font-size:calc(var(--w)/13.2);line-height:var(--ln)}
+.pg:not(.cover):not(.endpaper)::before{content:'';position:absolute;inset:calc(var(--ln)*2) 0 calc(var(--ln)*1.2);background:repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),rgba(92,120,150,.26) calc(var(--ln) - 1px) var(--ln))}
+.pg::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,42,20,.34),rgba(60,42,20,.07) 9%,transparent 22%)}
+.pg.odd::after{background:linear-gradient(270deg,rgba(60,42,20,.34),rgba(60,42,20,.07) 9%,transparent 22%)}
+.bk.single .pg.odd::after{background:linear-gradient(90deg,rgba(60,42,20,.34),rgba(60,42,20,.07) 9%,transparent 22%)}
+.pg.cover{background:var(--c) url(../img/diary/linen.jpg);background-blend-mode:soft-light;border-radius:2px 8px 8px 2px}
+.pg.cover .label{padding:7% 4%}.pg.cover .label small{font-size:.8em}.pg.cover .label b{font-size:1.5em;line-height:1.2}.pg.cover .label span{font-size:1em}
+.pg.endpaper{background:color-mix(in srgb,var(--c) 38%,#efe7d5) url(../img/diary/paper.jpg);background-blend-mode:multiply}
+.pg>em{position:absolute;bottom:calc(var(--ln)*.1);right:7%;font-style:normal;font-size:.72em;opacity:.55}
+.pg.odd>em{right:auto;left:7%}
+.ink{position:absolute;inset:var(--ln) 8% 0 11%;word-break:keep-all;overflow-wrap:anywhere}
+.ink h4{font-size:1.28em;font-weight:400;line-height:var(--ln);height:var(--ln);display:flex;align-items:baseline;gap:.5em;margin-bottom:var(--ln);white-space:nowrap}
+.ink h4 small{font-size:.66em;opacity:.7}
+.ink p:nth-child(3n){transform:rotate(-.5deg)}.ink p:nth-child(3n+1){transform:rotate(.35deg);margin-left:.15em}
+.ink .note{font-size:.88em;color:#a8432f;padding-left:1.4em}
+.ink s{text-decoration-thickness:2px;text-decoration-color:#28304a;opacity:.62}
+.ink u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(236,176,74,.6) 62% 88%,transparent 88%)}
+.ink ol,.ink ul{list-style:none;counter-reset:n}
+.ink li{position:relative;padding-left:1.45em}
+.ink ol li::before{counter-increment:n;content:counter(n) '.';position:absolute;left:0}
+.ink ul li::before{content:'';position:absolute;left:.05em;top:.32em;width:.62em;height:.62em;border:2px solid currentColor;border-radius:3px 2px 4px 2px;transform:rotate(-3deg)}
+.ink table{width:86%;border-collapse:collapse;line-height:var(--ln)}
+.ink td{height:var(--ln)}.ink td:last-child{text-align:right}
+.ink tr:last-child td{border-top:2px solid currentColor}
+.doodle{display:block;height:calc(var(--ln)*4.4);max-width:78%;margin:calc(var(--ln)*.7) auto 0;color:#3b4258;opacity:.88}
+.snap{display:block;width:72%;height:calc(var(--ln)*6);object-fit:cover;margin:0 auto var(--ln);border:calc(var(--w)*.018) solid #fbf9f2;border-bottom-width:calc(var(--w)*.05);transform:rotate(var(--r));box-shadow:0 3px 8px rgba(40,28,14,.35)}
+@media (max-width:520px){.shelf{gap:30px 22px;padding:10px 0 0;justify-content:space-between}.vol{width:150px}.vol3d{width:134px;height:188px}.label b{font-size:21px}.label small{font-size:13px}.label span{font-size:15px}.pg.cover .label b{font-size:1.5em}}

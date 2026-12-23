@@ -15,8 +15,9 @@ export function makeUI(handlers) {
   $('startMute').onclick = () => handlers.onStart(false);
   const touch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
   if (touch) document.body.classList.add('touch');
-  $('how').textContent = touch ? '왼쪽 아래 동그라미로 걷고, 화면을 끌어 둘러봐요. 주황 점을 누르면 그 물건이 나와요.'
-    : 'W·A·S·D(또는 화살표)로 걷고, 끌어서 둘러봐요. 바퀴로 거리 조절. 주황 점을 누르면 그 물건이 나와요.';
+  const how = touch ? '왼쪽 아래 동그라미로 걷고, 화면을 끌어 둘러봐요.' : 'W·A·S·D(또는 화살표)로 걷고, 끌어서 둘러봐요. 바퀴로 거리 조절.';
+  ui.shop = false; $('how').textContent = how;
+  ui.setShop = (on) => { ui.shop = on; $('how').textContent = how + (on ? ' 주황 점을 누르면 그 물건이 나와요.' : ''); };
 
   ui.setView = (v) => { ui.view = v; document.querySelectorAll('.views button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); };
   ui.setWhere = (t) => { if ($('where').textContent !== t) $('where').textContent = t; };

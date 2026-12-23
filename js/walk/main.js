@@ -41,6 +41,8 @@ const ctl = new Controls(canvas, document.getElementById('joy'));
 
 async function boot() {
   [H, EP] = await Promise.all(['data/house.json', 'data/episodes.json'].map(u => fetch(u).then(r => r.json())));
+  ui.setShop(!!EP.showProducts);
+  EP.episodes = EP.episodes.filter(e => e.room); // 집 밖 이야기 편(room 없음)은 3D 집에 넣지 않는다
   await Promise.all([TX.loadPhotos(), loadPbr(renderer, mobile)]);
   const world = new World(H); tour.nav = H.nav;
   const eps = await Promise.all(EP.episodes.map(async e => ({ ...e, data: await fetch('data/' + e.room).then(r => r.json()) })));
@@ -62,7 +64,7 @@ async function boot() {
   for (const e of eps) {
     const r = buildRoom(scene, world, H, e.data, H.slots[e.data.slot], !built.has(e.data.slot)); built.add(e.data.slot);
     r.ep = e; rooms.push(r); if (e === ep) room = r;
-    r.pins.forEach((pn, i) => { const s = pinSprite(pn.product + 1); s.position.copy(pn.pos); s.userData = { pin: pn, room: r }; scene.add(s); pins.push(s); });
+    if (EP.showProducts) r.pins.forEach((pn, i) => { const s = pinSprite(pn.product + 1); s.position.copy(pn.pos); s.userData = { pin: pn, room: r }; scene.add(s); pins.push(s); });
     r.setStage(e === ep && Q.has('stage') ? +Q.get('stage') : r.room.stages.length - 2); // 기본 = 소품 다 채운 낮
   }
   world.house = H; ctx.world = world; window.__dbg = { p, tour, world, ctl, onyu, sound, camera, pins, renderer };

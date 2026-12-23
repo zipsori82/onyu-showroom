@@ -4,31 +4,32 @@
   "en": "ONYU'S MOVING DIARY · JEJU",
   "handle": "@onyu_moving_diary",
   "url": "https://www.youtube.com/@onyu_moving_diary",
+  "playlist": "https://www.youtube.com/playlist?list=PLSRv4gq-Kdsc",
   "tagline": "이 시대의 젊은 영혼들을 위한 브이로그"
  },
+ "showProducts": false,
+ "_showProducts설명": "물건 소개·쿠팡 스위치. true 로 바꾸면 홈의 물건 칸, 3D 집의 주황 점·카드, 방 도면의 물건 목록이 한꺼번에 다시 나온다(2026-12-24 회장: 사람이 모이고 어디서 샀냐는 질문이 나올 때까지 끔).",
+ "_episodes설명": "방을 꾸민 편은 room(방 자료), 집 밖 이야기 편은 story(이야기 자료). 홈의 영상 목록에는 둘 다, 3D 집에는 room 있는 편만 나온다.",
  "episodes": [
   {
    "id": "EP01",
    "room": "rooms/ep01-bedroom.json",
+   "diary": "diary/ep01.json",
    "youtube": "3uL7TrylcbU",
-   "publishAt": "2026-12-19T18:00:00+09:00"
+   "publishAt": "2026-12-19T18:00:00+09:00",
+   "short": "MlBd7iUdKaA"
+  },
+  {
+   "id": "EP02",
+   "story": "stories/ep02.json",
+   "diary": "diary/ep02.json",
+   "youtube": "w2Zve3M5ZcM",
+   "short": "40JDtbF3sgQ",
+   "shortAt": "2026-12-26T18:30:00+09:00",
+   "publishAt": "2026-12-26T18:00:00+09:00"
   }
  ],
  "upcoming": [
-  {
-   "id": "EP02",
-   "slot": "bedroom",
-   "title": "침실 반대편 120cm 벽 — 우드 책상 & 홈카페 코너",
-   "note": "글쓰기·독서 자리",
-   "ghost": {
-    "x0": 1.85,
-    "x1": 2.35,
-    "z0": 1.2,
-    "z1": 2.4,
-    "h": 0.75,
-    "label": "EP.02 책상 자리"
-   }
-  },
   {
    "id": "EP03",
    "slot": "entry",
