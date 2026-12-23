@@ -35,6 +35,7 @@ async function main() {
     return `<button class="card" data-i="${i}"><img src="${esc(e.d.thumb)}" alt="" loading="lazy"><div><small>${esc(e.d.label)} · ${esc(e.d.space.split('·')[0].trim())}</small><b>${esc(e.d.title.split('—')[0].trim())}</b><span>${esc(e.d.space)}${pn.live ? '' : ' · ' + esc(pn.text)}</span></div></button>`;
   }).join('');
   $('nextCards').innerHTML = (E.upcoming || []).filter(u => !E.episodes.some(e => e.id === u.id)).map(u => `<div class="card ghost"><div><small>${esc(u.id.replace('EP', 'EP.'))} · 다음 편</small><b>${esc(u.title)}</b><span>${esc(u.note || '')} — 3D 집에 주황 점선으로 자리가 미리 표시돼 있어요</span></div></div>`).join('');
+  document.querySelector('.tabs').hidden = !$('nextCards').children.length; // 정해진 다음 편이 없으면 '다음 편' 단추를 숨긴다
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
     document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
     $('roomCards').hidden = b.dataset.tab !== 'rooms'; $('nextCards').hidden = b.dataset.tab !== 'next';
