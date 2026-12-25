@@ -43,6 +43,7 @@ export async function mountWorld(E, { esc, publishNote }) {
   let hinted = false, P = 0, seen = true, last = performance.now(), cur = -1; new IntersectionObserver(es => { seen = es[0].isIntersecting; if (!seen) { S.forEach((s, i) => s.need(Math.abs(i - Math.round(P)) < 2 ? 1 : 0)); sound.scene(null); } else wake(); }, { rootMargin: '10%' }).observe(root);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) wake(); else sound.scene(null); });
   const cam = makeCamera({ G, pin, look, calm: () => calm });
+  let probe = new URLSearchParams(location.search).has('fps') ? [] : null;
   let raf = 0; const wake = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick); }; // 고리는 늘 하나만 돈다
   function tick(now) {
     if (!seen || document.hidden) return; const dt = cl((now - last) / 1000, 0, .1), ms = now - last; last = now;
@@ -68,6 +69,7 @@ export async function mountWorld(E, { esc, publishNote }) {
     $('worldNext').textContent !== (P > N - 1.2 ? '영상 보기' : '다음 장소') && ($('worldNext').textContent = P > N - 1.2 ? '영상 보기' : '다음 장소'); const near = out > .5 && B ? i + 1 : i; if (near !== cur) { cur = near; look.reset(); } sound.scene(S[near].d.sound); if (A.t) root.classList.add('ready');
     // 버벅임 재기: 45장 가운데 30장 넘게 느리면 한 단계 낮추고, 오래 빠르면 다시 올린다
     if (ms < 200) { slow += ms > 24 ? 1 : -.5; fast += ms < 19 ? 1 : -4; slow = Math.max(0, slow); fast = Math.max(0, fast); if (slow > 30 && q > .5) { q *= .82; slow = fast = 0; fit(); } if (fast > 900 && q < 1) { q = Math.min(1, q * 1.15); fast = 0; fit(); } }
+    if (probe) { probe.push(ms); if (probe.length >= 120) { const m = probe.sort((x, y) => x - y); document.title = $('worldCount').dataset.hint = `가운데 ${m[60].toFixed(0)} 느린 ${m[114].toFixed(0)} 화질 ${q.toFixed(2)}`; probe = []; } } // ?fps=1 점검할 때만
     world.stat = { P, i, out, q, ms, w: cv.width, h: cv.height }; raf = requestAnimationFrame(tick);
   }
   const world = { S, go, look, stat: {}, get calm() { return calm; } }; window.__world = world; S[0].need(1); S[1]?.need(1); wake(); return world;
