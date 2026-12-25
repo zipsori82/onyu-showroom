@@ -22,10 +22,11 @@ export async function mountDiary(eps, { esc, publishNote }) {
   };
   const cover = (b, ep) => el('pg cover', `<div class="label"><small>${esc(ep)}</small><b>${esc(b.name)}</b><span>온유</span></div>`);
 
+  const cloak = (b, live) => live ? b : { ...b, name: '아직 비밀' }; // 공개 전에는 표지 이름을 가린다(2편 결말이 새지 않게)
   const shelf = document.getElementById('shelf');
   shelf.innerHTML = books.map(({ e, b, pn }, i) => `<button class="vol${pn.live ? '' : ' shut'}" data-i="${i}" style="--c:${esc(b.color)}"${pn.live ? '' : ' disabled'}>
-    <span class="vol3d"><span class="vol-back"></span><span class="vol-paper"></span><span class="vol-front">${cover(b, e.d.label).innerHTML}</span></span>
-    <span class="vol-name"><b>${esc(b.no)}. ${esc(b.name)}</b><small>${pn.live ? '눌러서 펼치기' : esc(pn.text.replace(' 공개 예정', '에 열려요'))}</small></span></button>`).join('');
+    <span class="vol3d"><span class="vol-back"></span><span class="vol-paper"></span><span class="vol-front">${cover(cloak(b, pn.live), e.d.label).innerHTML}</span></span>
+    <span class="vol-name"><b>${esc(b.no)}. ${esc(cloak(b, pn.live).name)}</b><small>${pn.live ? '눌러서 펼치기' : esc(pn.text.replace(' 공개 예정', '에 열려요'))}</small></span></button>`).join('');
 
   const dlg = document.getElementById('diaryBox'), stage = dlg.querySelector('.bk-stage'), q = (s) => dlg.querySelector(s); let book = null;
   shelf.querySelectorAll('.vol:not([disabled])').forEach(v => v.onclick = () => {

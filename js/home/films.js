@@ -30,7 +30,7 @@ export function mountFilms(eps, { esc, publishNote, onPick }) {
 
   // 이야기: 장면 사진 + 그 장면 시각으로 바로 가는 영상 링크(공개 전 편은 내용을 미리 보이지 않는다)
   function story(e, live) {
-    $('story').hidden = !live; if (!live) return;
+    $('story').hidden = !live; document.querySelector('.chips a[href="#story"]').hidden = !live; if (!live) return;
     $('storyEp').textContent = `${e.d.label} · STORY`;
     const li = (e.d.story || []).map((s, k) => `<li${k >= FIRST ? ' class="later"' : ''}><a href="https://youtu.be/${e.youtube}?t=${s.t}" target="_blank" rel="noopener"><img src="${esc(s.img)}" alt="" loading="lazy"><div><small>${esc(s.act)} · ${mmss(s.t)}</small><p>${esc(s.sub)}</p></div></a></li>`);
     $('timeline').classList.remove('all'); $('timeline').innerHTML = li.join('');

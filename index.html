@@ -5,28 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>온유의 이사일기 · ONYU'S MOVING DIARY · JEJU</title>
 <meta name="description" content="서울 회사를 나와 제주 16평 2층 구옥에 내려온 온유. 영상이 하나 올라갈 때마다 방이 하나씩 채워져요. 그 방에 직접 걸어 들어가 보세요.">
-<meta name="theme-color" content="#D8D5CD">
+<meta name="theme-color" content="#12151f">
+<link rel="preload" as="image" href="world/house/world.jpg">
 <link rel="icon" href="img/icon64.png">
 <!-- 링크 미리보기(카카오톡·페이스북·인스타·X): 사진은 꼭 전체 주소로(12/19) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="온유의 이사일기">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://zipsori82.github.io/onyu-showroom/">
-<meta property="og:title" content="온유의 이사일기 — 온유네 집에 걸어 들어가 보기">
+<meta property="og:title" content="온유의 이사일기 — 제주의 저녁, 창 하나에 불이 켜졌습니다">
 <meta property="og:description" content="서울 회사를 나와 제주 16평 2층 구옥에 내려온 온유. 영상이 하나 올라갈 때마다 방이 하나씩 채워져요. 그 방에 직접 걸어 들어가 보세요.">
-<meta property="og:image" content="https://zipsori82.github.io/onyu-showroom/img/hero.jpg">
-<meta property="og:image:width" content="1800">
-<meta property="og:image:height" content="1013">
-<meta property="og:image:alt" content="창가에서 머그잔을 든 온유">
+<meta property="og:image" content="https://zipsori82.github.io/onyu-showroom/img/share_house.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="해 질 녘 제주의 붉은 벽돌집, 2층 창 하나에 켜진 불">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://zipsori82.github.io/onyu-showroom/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/diary.css">
+<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="css/night.css">
 </head>
 <body>
-<header class="bar">
+<header class="bar over">
   <a class="brand" href="./"><img src="img/avatar.jpg" alt=""><span><b>온유의 이사일기</b><small>ONYU'S MOVING DIARY · JEJU</small></span></a>
   <nav class="chips" aria-label="바로가기">
     <a href="#episodes">영상 <em id="cFilms">1</em></a><a href="#story">이야기</a><a href="#diary">일기장</a><a href="#rooms">방 <em id="cRooms">1</em></a>
@@ -34,16 +37,23 @@
   <a class="yt" id="ytChannel" href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">유튜브</a>
 </header>
 
-<section class="hero">
-  <img class="heroimg" src="img/hero.jpg" alt="안개 낀 제주, 적벽돌 2층 구옥과 소나무">
-  <div class="herotext reveal">
-    <small>ONYU'S MOVING DIARY · JEJU</small>
-    <h1>서울을 떠나<br>제주 2층 구옥에서<br>방을 하나씩 채워요</h1>
-    <p id="tagline">이 시대의 젊은 영혼들을 위한 브이로그</p>
-    <div class="herobtn"><a class="btn dark" href="walk.html?go=1">온유랑 집에 들어가 보기</a><a class="btn" href="#episodes">영상 차례대로 보기</a></div>
+<section class="world" id="world" aria-label="온유가 사는 제주를 둘러보기">
+  <div class="w-pin" tabindex="0">
+    <canvas id="worldCanvas" aria-hidden="true"></canvas>
+    <div class="caps" id="worldCaps">
+      <article class="cap hello"><h1>제주의 저녁,<br>창 하나에 불이 켜졌습니다</h1><p class="sub">저 방에 온유가 살아요. 서울에서 혼자 내려왔습니다.</p></article>
+    </div>
+    <div class="enter" id="worldEnter" hidden><button class="wbtn solid" id="enterSound">소리 켜고 들어가기</button><button class="wbtn" id="enterQuiet">조용히 들어가기</button></div>
+    <div class="notes" id="worldNotes"></div>
+    <div class="w-foot">
+      <div class="rail" id="worldRail" role="group" aria-label="편 고르기"></div>
+      <span class="w-count" id="worldCount" aria-live="polite"></span>
+      <button class="rbtn" id="worldSound" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path class="wave" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9"/></svg><span>소리 켜기</span></button>
+      <button class="rbtn" id="worldNext">다음 장소</button>
+    </div>
   </div>
 </section>
-
+<div class="nightfall">
 <section class="block films" id="episodes">
   <span id="youtube-ep01"></span>
   <div class="film">
@@ -60,48 +70,31 @@
   <button class="btn more" id="moreScenes" hidden>장면 더 보기</button>
 </section>
 
-<section class="block" id="diary">
+<section class="block desk" id="diary">
   <div class="head"><h2>온유의 일기장</h2><p>영상에 다 담지 못한 날은 여기에 적어 뒀어요.</p></div>
   <div class="shelf" id="shelf"></div>
 </section>
+</div>
 <dialog id="diaryBox" aria-label="온유의 일기장">
   <div class="bk-top"><span class="bk-title"></span><button class="bk-close">닫기</button></div>
   <div class="bk-stage"></div>
   <div class="bk-bar"><button class="bk-prev">이전 장</button><span class="bk-count" aria-live="polite"></span><button class="bk-next">다음 장</button></div>
 </dialog>
 
-<main class="work" id="rooms">
-  <aside class="list">
-    <div class="tabs" role="tablist">
-      <button class="on" data-tab="rooms" role="tab">방</button><button data-tab="next" role="tab">다음 편</button>
-    </div>
-    <div id="roomCards" class="cards"></div>
-    <div id="nextCards" class="cards" hidden></div>
-    <p class="howadd">온유가 새 방을 꾸미면 이 집에 방이 하나씩 늘어나요.</p>
-    <a class="btn" href="showroom.html">EP.01 방 도면 쇼룸 (위에서 보기)</a>
-  </aside>
-  <section class="stage">
-    <div class="screen">
-      <iframe id="walk" title="온유네 집 3D" src="walk.html?embed=1&room=EP01&at=room&stage=4" loading="lazy" allow="autoplay; fullscreen"></iframe>
-    </div>
-    <div class="ctrl">
-      <button id="prevRoom" aria-label="이전 방">‹</button>
-      <div class="now"><small id="nowEp">EP.01</small><b id="nowTitle">작은방 침실</b></div>
-      <button id="nextRoom" aria-label="다음 방">›</button>
-      <a class="btn dark" id="bigOpen" href="walk.html?room=EP01&go=1">크게 열기</a>
-    </div>
-  </section>
+<div class="dawn" aria-hidden="true"></div>
+<main class="home3d" id="rooms">
+  <h2>아침이 되면<br>이 집에 걸어 들어가 보세요</h2>
+  <p class="lead">골목에서 바깥 계단을 올라 현관을 지나면, 영상에서 본 그 방이 나와요. 창문을 열고 무드등을 켜 볼 수 있어요.</p>
+  <a class="walkin" href="walk.html?go=1"><img src="img/walk_poster.jpg" alt="3D로 지은 온유네 집, 돌담과 마당" loading="lazy" width="1600" height="900"><span>온유네 집에 들어가기</span></a>
+  <div class="rooms"><div id="roomCards" class="rooms" style="margin:0"></div><a href="showroom.html"><b>방 도면</b><span>위에서 내려다보기</span></a></div>
 </main>
 
-<section class="block two">
-  <div class="about reveal">
-    <small>WHO</small><h2>온유</h2>
-    <p>서울에서 3년 다닌 회사를 나온 날, 살고 싶어 도망치듯 제주로 내려왔어요. 어깨 길이 짙은 갈색 머리, 크림 케이블 니트 가디건, 24인치 베이지 캐리어 하나.</p>
-  </div>
-  <div class="about reveal">
-    <small>HOUSE</small><h2>16평 2층 구옥</h2>
-    <dl class="facts"><dt>보증금</dt><dd>200만 원</dd><dt>연세</dt><dd>450만 원 <small>(한 달 37만 5천 원)</small></dd><dt>관리비</dt><dd>0원</dd><dt>구조</dt><dd>투룸 · 바깥 콘크리트 계단</dd></dl>
-  </div>
+<section class="who">
+  <div><h2>온유는 어떤 사람인가요</h2>
+    <p>서울에서 나고 자랐어요. 대학 내내 아르바이트를 했고, 졸업하자마자 마케팅 회사에 들어가 3년을 다녔습니다. 글쓰기와 음악, 책을 좋아해요.</p>
+    <p>어느 날 이러다 정말 안 되겠다 싶어 회사를 나왔고, 캐리어 하나만 들고 제주로 내려왔어요. 다음 계획은 아직 없습니다. 그래서 일기를 씁니다.</p></div>
+  <div><h2>온유가 사는 집</h2>
+    <dl class="facts"><dt>집</dt><dd>적벽돌 2층 구옥, 16평 투룸</dd><dt>보증금</dt><dd>200만 원</dd><dt>연세</dt><dd>450만 원 <small>(한 달 37만 5천 원)</small></dd><dt>관리비</dt><dd>0원</dd><dt>들어가는 길</dt><dd>바깥 콘크리트 계단</dd></dl></div>
 </section>
 
 <footer class="foot"><b>온유의 이사일기</b><small>ONYU'S MOVING DIARY · JEJU</small><a href="https://www.youtube.com/@onyu_moving_diary" target="_blank" rel="noopener">@onyu_moving_diary</a><p class="fine">영상과 3D 방은 AI로 만든 장면이 들어 있어요.</p></footer>

@@ -1,0 +1,9 @@
+// 마지막 장면 — 온유가 되묻는다. 고른 말에 짧은 쪽지로 답하고, 무드등을 끄면 화면이 어두워진다. 고른 것은 어디에도 보내거나 남기지 않는다
+export function mountOutro({ root, pin, notes, locked, publishNote, esc, sound, scene }) {
+  let d = 1, to = 1, last = performance.now(); const box = document.createElement('div'); box.className = 'ask'; root.append(box); let D = null;
+  fetch('data/world/outro.json').then(r => r.json()).then(j => { D = j.ask; paint(); });
+  function paint() { box.innerHTML = `<div class="picks">${D.picks.map((p, i) => `<button class="wbtn" data-i="${i}">${esc(p.say)}</button>`).join('')}</div>${locked ? `<p class="soon2">${esc(D.next)} ${esc(publishNote(locked.publishAt).text)}</p>` : ''}`; box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => answer(D.picks[+b.dataset.i])); }
+  function answer(p) { box.innerHTML = `<div class="letter" tabindex="-1"><p>${esc(p.back).replace(/\n/g, '<br>')}</p><b>온유가</b>${notes.done() ? `<p class="ps">${esc(D.allFound)}</p>` : ''}</div><div class="picks"><button class="wbtn solid lampoff">${esc(D.off)}</button><button class="wbtn again">${esc(D.again)}</button></div><p class="help">${D.help}</p>`; box.querySelector('.letter').focus({ preventScroll: true }); box.querySelector('.again').onclick = () => { light(true); paint(); }; box.querySelector('.lampoff').onclick = () => light(to < 1); }
+  function light(on, quiet) { to = on ? 1 : .62; scene.let(!on); if (!quiet) setTimeout(() => sound.click(), on ? 0 : 330); pin.classList.toggle('dark', !on); const b = box.querySelector('.lampoff'); if (b) b.textContent = on ? D.off : D.on; let n = pin.querySelector('.goodnight'); if (!n) { n = document.createElement('p'); n.className = 'goodnight'; pin.append(n); } n.textContent = on ? '' : D.night; }
+  return { leave() { if (to < 1) { light(true, true); paint(); } }, dim() { const n = performance.now(), dt = Math.min(.1, (n - last) / 1000); last = n; d += (to - d) * (1 - Math.exp(-dt * (to < d ? 1.1 : 4))); return d; } };
+}

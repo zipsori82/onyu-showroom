@@ -17,7 +17,8 @@
    "diary": "diary/ep01.json",
    "youtube": "3uL7TrylcbU",
    "publishAt": "2026-12-19T18:00:00+09:00",
-   "short": "MlBd7iUdKaA"
+   "short": "MlBd7iUdKaA",
+   "world": "ep01.json"
   },
   {
    "id": "EP02",
@@ -26,9 +27,11 @@
    "youtube": "w2Zve3M5ZcM",
    "short": "40JDtbF3sgQ",
    "shortAt": "2026-12-26T18:30:00+09:00",
-   "publishAt": "2026-12-26T18:00:00+09:00"
+   "publishAt": "2026-12-26T18:00:00+09:00",
+   "world": "ep02.json"
   }
  ],
  "upcoming": [],
- "_ghost설명": "ghost = 다음 편 물건이 놓일 자리(집 전체 좌표 m). 3D 집에 점선 상자로 미리 보여 준다."
+ "_ghost설명": "ghost = 다음 편 물건이 놓일 자리(집 전체 좌표 m). 3D 집에 점선 상자로 미리 보여 준다.",
+ "_world설명": "world = 첫 화면의 '살아 있는 세상' 장면(data/world/). 공개 시각 전에는 저절로 잠긴다. 만드는 법은 docs/world.md"
 }

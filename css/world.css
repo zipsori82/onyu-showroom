@@ -1,0 +1,80 @@
+/* 온유의 세상 — 첫 화면. 색은 장면에서 가져온다: 해 진 하늘(--night), 창 불빛(--lamp), 일기장 종이(--slip) */
+:root{--night:#12151f;--lamp:#ffd9a0;--slip:#f3eddf;--pen:'Nanum Pen Script',cursive}
+.world{position:relative;height:var(--world-h,100lvh);background:var(--night);color:#fff}
+.w-pin{position:sticky;top:0;height:100lvh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;contain:strict}
+.w-pin.grab{cursor:grabbing}
+#worldCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease}
+.world.ready #worldCanvas{opacity:1}
+.w-pin::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,12,20,.78),rgba(10,12,20,.36) 28%,transparent 54%),linear-gradient(to bottom,rgba(10,12,20,.5),transparent 18%)}
+.caps{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cap{position:absolute;left:max(24px,6vw,env(safe-area-inset-left));right:24px;bottom:calc(100lvh - 100svh + 104px);max-width:min(1000px,calc(100% - 48px));opacity:0;visibility:hidden;will-change:opacity,transform}
+.cap.hello{opacity:1;visibility:visible}
+.cap h1,.cap h2{font-family:var(--serif);font-weight:700;font-size:clamp(27px,3.6vw,54px);line-height:1.34;letter-spacing:-.02em;text-wrap:balance;word-break:keep-all;text-shadow:0 2px 26px rgba(8,10,18,.55)}
+.cap .sub{margin-top:14px;font-size:clamp(16px,1.35vw,19px);line-height:1.65;color:rgba(255,255,255,.88);max-width:34em;word-break:keep-all;text-shadow:0 1px 14px rgba(8,10,18,.7)}
+.cap .go,.enter,.picks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;pointer-events:auto}
+.wbtn{display:inline-grid;place-items:center;min-height:50px;padding:0 22px;border-radius:25px;border:1px solid rgba(255,255,255,.42);background:rgba(18,21,31,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:500 16px var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.wbtn:hover{background:rgba(18,21,31,.66);border-color:#fff}
+.wbtn.solid{background:var(--lamp);border-color:var(--lamp);color:#2a1d0c;font-weight:700}
+.wbtn.solid:hover{background:#ffe6bf}
+.world :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.enter[hidden]{display:none}
+/* 숨은 메모 */
+.notes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.note{position:absolute;left:0;top:0;visibility:hidden;will-change:transform}
+.note button{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border:0;background:none;pointer-events:auto;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.note i{width:13px;height:13px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 5px rgba(255,217,160,.28),0 0 26px 9px rgba(255,205,130,.55);animation:glow 2.8s ease-in-out infinite}
+.note.seen i{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);animation:none;width:10px;height:10px}
+@keyframes glow{50%{box-shadow:0 0 0 11px rgba(255,217,160,.1),0 0 34px 14px rgba(255,205,130,.4)}}
+.note p{position:absolute;left:0;bottom:30px;width:max-content;max-width:min(320px,calc(100vw - 40px));padding:16px 20px 15px;background:var(--slip);color:#3a332b;font:26px/1.28 var(--pen);border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:translate(calc(-50% + var(--sx,0px)),10px) rotate(-1.6deg) scale(.94);opacity:0;visibility:hidden;transition:opacity .22s,transform .32s cubic-bezier(.2,.9,.3,1.2),visibility .22s}
+.note.below p{bottom:auto;top:30px}
+.note.open p{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--sx,0px)),0) rotate(-1.6deg)}
+.note.open{z-index:5}
+/* 아래 길잡이 */
+.w-foot{position:absolute;z-index:4;left:max(24px,6vw);right:max(24px,6vw);bottom:calc(100lvh - 100svh + 22px);display:flex;align-items:center;gap:18px}
+.rail{display:flex;gap:8px;flex:1;max-width:560px}
+.rail button{min-width:44px;height:44px;border:0;background:none;color:rgba(255,255,255,.74);font:500 14px var(--sans);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.rail button::before{content:'';display:block;height:2px;width:100%;background:rgba(255,255,255,.3);border-radius:2px}
+.rail i{display:block;height:2px;width:100%;margin-top:-9px;background:var(--lamp);transform-origin:0 0;transform:scaleX(0);border-radius:2px}
+.rail button.on{color:#fff}
+.w-count{font:22px/1 var(--pen);color:rgba(255,255,255,.88);white-space:nowrap}
+.w-count.full{color:var(--lamp)}
+.w-foot .rbtn{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.34);background:rgba(18,21,31,.4);color:#fff;font:500 14px var(--sans);cursor:pointer;white-space:nowrap}
+.w-foot .rbtn:hover{border-color:#fff}
+#worldSound svg{width:16px;height:16px}
+#worldSound[aria-pressed=true] .wave{animation:wv 1.1s ease-in-out infinite alternate}
+@keyframes wv{from{opacity:.35}to{opacity:1}}
+.w-count[data-hint]{font-size:0}.w-count[data-hint]::after{content:attr(data-hint);font-size:22px;color:var(--lamp)}
+/* 끝 장면 */
+.cap.out .ask{pointer-events:auto;transition:opacity 1.2s}
+.letter{outline:0;margin-top:18px;width:fit-content;max-width:min(430px,100%);padding:22px 26px 18px;background:var(--slip);color:#3a332b;font-family:var(--pen);border-radius:2px;box-shadow:0 18px 44px rgba(0,0,0,.45);transform:rotate(-1deg);animation:lay .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes lay{from{opacity:0;transform:translateY(20px) rotate(2deg)}}
+.letter p{font-size:29px;line-height:1.3}.letter b{display:block;text-align:right;font-weight:400;font-size:24px;margin-top:6px}.letter .ps{font-size:22px;margin-top:10px;color:#8a5a22}
+.help,.soon2{margin-top:16px;font-size:14px;color:rgba(255,255,255,.8);line-height:1.6;max-width:34em;word-break:keep-all}
+.help a{font-weight:700;color:var(--lamp);display:inline-block;padding:6px 4px}
+.goodnight{position:absolute;z-index:3;left:24px;right:24px;top:38%;text-align:center;font:clamp(27px,3.4vw,42px)/1.4 var(--pen);color:var(--lamp);opacity:0;transition:opacity 1.6s .7s;pointer-events:none}
+.dark .goodnight{opacity:1}
+.dark .cap.out h2,.dark .cap.out .letter,.dark .cap.out .help,.dark .cap.out .again{opacity:.0;visibility:hidden;transition:opacity .5s}
+/* 그림 엔진을 못 쓰는 옛 기기: 사진 한 장으로 */
+.world.flat{--world-h:100svh;background:var(--night) url(../img/hero.jpg) 60% 50%/cover}
+.world.flat .w-foot,.world.flat .enter{display:none}
+/* 세상 위에 뜨는 머리줄 */
+.bar.over{position:fixed;left:0;right:0;background:none;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+.bar{transition:background .3s,color .3s}
+.bar.over .brand small{color:rgba(255,255,255,.75)}
+.bar.over .chips a{background:rgba(18,21,31,.36);color:#fff}
+.bar.over .chips em{background:rgba(255,255,255,.22)}
+.bar.over .yt{background:#fff;color:#1b1d26}
+@media(max-width:720px){
+  .bar.over .chips{display:none}.bar.over .yt{margin-left:auto}
+  .cap{bottom:calc(100lvh - 100svh + 128px)}
+  #worldSound span{display:none}
+  .cap .go,.enter,.picks{gap:8px;margin-top:18px}.wbtn{padding:0 18px;min-height:48px}
+  .picks .wbtn{flex:1 1 40%;padding:0 10px;font-size:15px}
+  .w-foot{flex-wrap:wrap;gap:4px 12px;bottom:calc(100lvh - 100svh + 14px)}
+  .rail{flex:1 1 100%;max-width:none;order:3}.w-count{flex:1;font-size:21px}
+  .note p{font-size:24px;padding:13px 17px}.w-foot .rbtn{height:44px;padding:0 13px}
+}
+@media(max-height:480px) and (orientation:landscape){.cap h1,.cap h2{font-size:26px}.cap{bottom:78px}.w-count{display:none}}
+@media(prefers-reduced-motion:reduce){.world.calm .note i,.world.calm #worldSound .wave{animation:none}}
+
+@media (max-height:480px){.cap.out .letter{font-size:19px;line-height:1.35;padding:12px 20px;margin:0 0 8px}.cap.out:has(.letter) h2,.cap.out:has(.letter) .help{display:none}}
