@@ -29,6 +29,7 @@
 ## 0-2. 첫 화면의 '살아 있는 장소'
 
 편마다 장소 5~6곳을 첫 화면에 더한다. 만드는 법은 [world.md](world.md). 결말은 넣지 않는다.
+시작 전에 `Documents/onyu-script-bank/docs/OWNER_RULES.md` 36~40(놀라게·궁금하게·위로·버벅이지 않게)을 읽는다. 일기장 이름은 공개 전에 저절로 "아직 비밀"로 가려진다.
 
 ## 1. episodes.json 한 줄
 
