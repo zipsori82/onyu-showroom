@@ -6,6 +6,7 @@ import { mountLook } from './look.js';
 import { mountNotes } from './notes.js';
 import { mountSound } from './sound.js';
 import { mountOutro } from './outro.js';
+import { mountSettle } from './settle.js';
 const STEP = 1.35, HOLD = .66; // 장면 하나 = 화면 1.35장 길이, 그 가운데 앞 66% 는 머물고 나머지에서 다음 장소로 넘어간다
 const $ = (id) => document.getElementById(id);
 const saved = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
@@ -42,16 +43,17 @@ export async function mountWorld(E, { esc, publishNote }) {
   new ResizeObserver(fit).observe(pin); fit();
   let hinted = false, P = 0, seen = true, last = performance.now(), cur = -1; new IntersectionObserver(es => { seen = es[0].isIntersecting; if (!seen) { S.forEach((s, i) => s.need(Math.abs(i - Math.round(P)) < 2 ? 1 : 0)); sound.scene(null); } else wake(); }, { rootMargin: '10%' }).observe(root);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) wake(); else sound.scene(null); });
-  const cam = makeCamera({ G, pin, look, calm: () => calm });
+  const cam = makeCamera({ G, pin, look, calm: () => calm }), settle = mountSettle({ hold: HOLD });
   let probe = new URLSearchParams(location.search).has('fps') ? [] : null;
   let raf = 0; const wake = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick); }; // 고리는 늘 하나만 돈다
   function tick(now) {
     if (!seen || document.hidden) return; const dt = cl((now - last) / 1000, 0, .1), ms = now - last; last = now;
     if (fly) { fly.t += dt / fly.sec; const t = cl(fly.t); scrollTo({ top: mix(fly.a, fly.b, t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2), behavior: 'instant' }); if (t >= 1) fly = null; }
     const goal = cl((scrollY - root.offsetTop) / (lvh() * STEP) + .002, 0, N - 1); P += (goal - P) * (calm ? 1 : 1 - Math.exp(-dt * 7)); P = cl(P, 0, N - 1); if (Math.abs(goal - P) < 1e-3) P = goal; look.step(dt);
+    const gi = Math.floor(goal), rest = settle(dt, goal - gi, !!fly); if (rest) fly = { a: scrollY, b: rest.next ? scrollOf(gi + 1) : root.offsetTop + (gi + rest.f) * STEP * lvh(), t: 0, sec: 1.1 };
     const i = Math.min(N - 1, Math.floor(P)), f = P - i, out = i < N - 1 ? cl((f - HOLD) / (1 - HOLD)) : 0, A = S[i], B = S[i + 1], time = now / 1000;
     S.forEach((s, k) => s.need(k === i ? 3 : k === i + 1 ? (out > 0 ? 3 : 2) : k === i - 1 || k === i + 2 ? 1 : 0)); A.frame(); if (B && out > 0) B.frame();
-    G.clear(.045, .05, .065); const oA = cam(A, f / HOLD, time, out), kind = calm ? 'fade' : A.d.exit || 'fade', dim = outro.dim();
+    G.clear(.045, .05, .065); const oA = cam(A, Math.min(1, f / HOLD), time, out), kind = calm ? 'fade' : A.d.exit || 'fade', dim = outro.dim();
     if (A.t) {
       if (out <= 0) G.draw(A, { ...oA, dim: i === N - 1 ? dim : 1 });
       else if (kind === 'scatter') { G.draw(A, { ...oA, alpha: 1 - ss(.0, .1, out) }); G.draw(A, { ...oA, burst: Math.max(.001, out * 1.12), flow: 1 }); }
