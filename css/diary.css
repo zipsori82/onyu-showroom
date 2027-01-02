@@ -72,7 +72,7 @@ html.reading .screen iframe,html.reading .ytembed iframe{display:none}
 .ink h4{font-size:1.28em;font-weight:400;line-height:var(--ln);height:var(--ln);display:flex;align-items:baseline;gap:.5em;margin-bottom:var(--ln);white-space:nowrap}
 .ink h4 small{font-size:.66em;opacity:.7}
 .ink p:nth-child(3n){transform:rotate(-.5deg)}.ink p:nth-child(3n+1){transform:rotate(.35deg);margin-left:.15em}
-.ink .note{font-size:.88em;color:#a8432f;padding-left:1.4em}
+.ink .note{position:static;visibility:visible;font-size:.88em;color:#a8432f;padding-left:1.4em}
 .ink s{text-decoration-thickness:2px;text-decoration-color:#28304a;opacity:.62}
 .ink u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(236,176,74,.6) 62% 88%,transparent 88%)}
 .ink ol,.ink ul{list-style:none;counter-reset:n}

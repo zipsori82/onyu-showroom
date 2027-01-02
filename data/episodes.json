@@ -29,6 +29,16 @@
    "shortAt": "2026-12-26T18:30:00+09:00",
    "publishAt": "2026-12-26T18:00:00+09:00",
    "world": "ep02.json"
+  },
+  {
+   "id": "EP03",
+   "story": "stories/ep03.json",
+   "diary": "diary/ep03.json",
+   "youtube": "u7yKkDtN24I",
+   "short": "mNOjuK_sRKs",
+   "shortAt": "2027-01-02T18:30:00+09:00",
+   "publishAt": "2027-01-02T18:00:00+09:00",
+   "world": "ep03.json"
   }
  ],
  "upcoming": [],
